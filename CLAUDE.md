@@ -11,6 +11,11 @@
 - Il menù si modifica **solo nella home** (`index.html`), poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine. Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù così, nello stesso commit.
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
 
+## Testata di ogni pagina
+
+- **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra un'illustrazione animata **sul tema della pagina**, con schede che galleggiano. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
+- Le schede non coprono le parti importanti del disegno; sotto i 640 px restano nascoste. Con «Riduci movimento» le animazioni si fermano e il testo resta visibile.
+
 ## Come comunicare con l'utente
 
 - Scrivi sempre in italiano, in modo semplice.
