@@ -1,13 +1,14 @@
 <?php
 /*
- * Invio dei moduli di contatto del sito («Scrivi» della home e pagina Contatti).
- * Riceve il modulo in POST e manda un'e-mail a DESTINATARIO con mail() del server.
+ * Invio dei moduli del sito («Scrivi» della home, pagine Contatti e Assistenza).
+ * Riceve il modulo in POST e manda un'e-mail con mail() del server.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Funziona con PHP 7.4 e 8.x. Non salva niente: i dati vanno solo nell'e-mail.
  */
 
-// Indirizzo che riceve i messaggi.
+// Indirizzi che ricevono i messaggi: le richieste di assistenza vanno all'assistenza, il resto a info@.
 const DESTINATARIO = 'info@idealogy.it';
+const DESTINATARIO_ASSISTENZA = 'assistenza@idealogy.it';
 // Mittente tecnico dell'e-mail: deve essere un indirizzo del dominio del sito, accettato dal server di posta.
 const MITTENTE = 'sito@idealogy.it';
 // Parametri per il programma di posta: molti hosting chiedono -f con il mittente; se l'invio dà errore, prova con ''.
@@ -21,6 +22,17 @@ const ARGOMENTI = [
     'Assistenza tecnica',
     'Altro',
 ];
+// Campi in più del modulo Assistenza: si accettano solo questi valori.
+const SERVIZI = [
+    'Connettività in fibra',
+    'Telefonia VoIP',
+    'Centralino in cloud',
+    'Intelligenza artificiale',
+    'Web, domini ed email',
+    'Datacenter e cloud',
+    'Non so',
+];
+const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
 
 function vuole_json(): bool
 {
@@ -75,6 +87,8 @@ $telefono = riga('telefono', 40);
 $azienda = riga('azienda', 120);
 $argomento = riga('argomento', 60);
 $pagina = riga('pagina', 30);
+$servizio = riga('servizio', 60);
+$urgenza = riga('urgenza', 40);
 $messaggio = trim(str_replace("\r\n", "\n", (string)($_POST['messaggio'] ?? '')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
@@ -93,6 +107,9 @@ if (empty($_POST['privacy'])) {
 if (!in_array($argomento, ARGOMENTI, true)) {
     $argomento = 'Altro';
 }
+$servizio = in_array($servizio, SERVIZI, true) ? $servizio : '';
+$urgenza = in_array($urgenza, URGENZE, true) ? $urgenza : '';
+$assistenza = $argomento === 'Assistenza tecnica';
 
 date_default_timezone_set('Europe/Rome');
 $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
@@ -101,6 +118,8 @@ $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
     . 'Telefono: ' . ($telefono !== '' ? $telefono : '-') . "\n"
     . 'Azienda: ' . ($azienda !== '' ? $azienda : '-') . "\n"
     . "Argomento: $argomento\n"
+    . ($servizio !== '' ? "Servizio: $servizio\n" : '')
+    . ($urgenza !== '' ? "Gravità: $urgenza\n" : '')
     . 'Pagina: ' . ($pagina !== '' ? $pagina : '-') . "\n"
     . 'Data: ' . date('d/m/Y H:i') . "\n\n"
     . "Messaggio:\n$messaggio\n\n"
@@ -114,8 +133,10 @@ $intestazioni = implode("\r\n", [
     'Content-Transfer-Encoding: 8bit',
 ]);
 
-$oggetto = intestazione("Sito: $argomento – $nome");
-if (!mail(DESTINATARIO, $oggetto, $corpo, $intestazioni, PARAMETRI_MAIL)) {
+$oggetto = $assistenza
+    ? intestazione('Assistenza: ' . ($urgenza !== '' ? "$urgenza – " : '') . ($servizio !== '' ? "$servizio – " : '') . $nome)
+    : intestazione("Sito: $argomento – $nome");
+if (!mail($assistenza ? DESTINATARIO_ASSISTENZA : DESTINATARIO, $oggetto, $corpo, $intestazioni, PARAMETRI_MAIL)) {
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }
 rispondi(200);

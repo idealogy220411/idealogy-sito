@@ -8,7 +8,7 @@
 ## Menù
 
 - Il menù è **uguale in tutte le pagine**: barra dei contatti in alto, menù principale (con «Servizi» a tendina), menù a cassetto per telefono e tablet, piede.
-- Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù in **tutte** le pagine, nello stesso commit.
+- Il menù si modifica **solo nella home** (`index.html`), poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine. Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù così, nello stesso commit.
 - In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
 
 ## Come comunicare con l'utente

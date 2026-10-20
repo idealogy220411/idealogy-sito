@@ -9,48 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="../assets/sito.css">
-<style>
-/* Pagina Contatti: parti proprie (le parti comuni sono in assets/sito.css) */
-/* Testata */
-.pg-hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
-.pg-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#26306A 1.3px,transparent 1.6px);background-size:28px 28px;opacity:.7}
-.pg-hero::after{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,245,.45),rgba(61,107,245,0) 65%)}
-.pg-hero-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding:72px 24px 64px}
-.pg-hero .eyebrow{color:var(--sun)}
-.pg-hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;font-weight:800;letter-spacing:-2px}
-.pg-lead{margin:20px 0 0;font-size:19px;color:var(--on-dark);max-width:620px}
-.pg-act{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
-
-/* Modulo e recapiti */
-.ct-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
-.ct-card .field,.ct-card .field input,.ct-card .field select,.ct-card .field textarea{min-width:0}
-.ct-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px;scroll-margin-top:24px}
-.ct-card h2{font-size:30px;line-height:1.1;font-weight:800}
-.ct-intro{margin:12px 0 22px;color:var(--ink-2);font-size:15px}
-.ct-card .sent{margin-top:0}
-.info{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.info li{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
-.info-ico{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.info h3{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
-.info p,.info address{font-size:15px;color:var(--ink-2);font-style:normal}
-.info-big,.info-big:hover{font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.info-big:hover{text-decoration:underline}
-.info .info-val{font-size:17px;font-weight:600;color:var(--ink)}
-.info .more{margin-top:8px}
-.info .info-dark{background:var(--navy);border-color:var(--navy);color:#fff}
-.info-dark h3{color:var(--sun)}
-.info-dark p{color:var(--on-dark)}
-.info-dark .info-big,.info-dark .info-big:hover{color:#fff}
-
-/* Fascia verso la verifica della copertura */
-.band{background:var(--sun);color:var(--navy)}
-.band-in{max-width:var(--wrap);margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.band p{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.5px}
-
-/* Misure dello schermo */
-@media (max-width: 960px){.ct-grid{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width: 640px){.pg-hero-in{padding:44px 16px 40px}.ct-card{padding:24px}.info{grid-template-columns:1fr}.band-in{padding:32px 16px}}
-</style>
 </head>
 <body>
 <a href="#contenuto" class="skip">Salta al contenuto</a>
@@ -61,7 +19,7 @@
     <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
     <div class="tb-act">
       <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
-      <a href="#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+      <a href="../contatti/#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
     </div>
   </div>
 </div>
@@ -90,8 +48,8 @@
           </div>
         </li>
         <li><a href="https://www.idealogy.it/chi-siamo/" class="nav-a">Chi siamo</a></li>
-        <li><a href="https://www.idealogy.it/assistenza/" class="nav-a">Assistenza</a></li>
-        <li><a href="./" class="nav-a nav-on" aria-current="page">Contatti</a></li>
+        <li><a href="../assistenza/" class="nav-a">Assistenza</a></li>
+        <li><a href="../contatti/" class="nav-a nav-on" aria-current="page">Contatti</a></li>
       </ul>
     </nav>
     <a href="../#verifica" class="cta hdr-cta">Verifica copertura</a>
@@ -117,8 +75,8 @@
         </ul>
       </li>
       <li><a href="https://www.idealogy.it/chi-siamo/" class="mob-a">Chi siamo</a></li>
-      <li><a href="https://www.idealogy.it/assistenza/" class="mob-a">Assistenza</a></li>
-      <li><a href="./" class="mob-a" aria-current="page">Contatti</a></li>
+      <li><a href="../assistenza/" class="mob-a">Assistenza</a></li>
+      <li><a href="../contatti/" class="mob-a" aria-current="page">Contatti</a></li>
     </ul>
     <a href="../#verifica" class="mob-cta">Verifica copertura</a>
   </nav>
