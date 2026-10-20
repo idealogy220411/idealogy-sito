@@ -5,6 +5,12 @@
 - Il sito pubblico Idealogy (idealogy.it) sta **sempre e solo** in questo repository, `idealogy220411/sito_idealogy`.
 - Pagine, file e modifiche del sito non vanno mai in altri repository (per esempio `kalliope-pannello` o `gestionale-idealogy`).
 
+## Menù
+
+- Il menù è **uguale in tutte le pagine**: barra dei contatti in alto, menù principale (con «Servizi» a tendina), menù a cassetto per telefono e tablet, piede.
+- Quando si aggiunge, si toglie o si rinomina una pagina, si aggiorna il menù in **tutte** le pagine, nello stesso commit.
+- In ogni pagina la voce della pagina aperta è evidenziata (`aria-current="page"`).
+
 ## Come comunicare con l'utente
 
 - Scrivi sempre in italiano, in modo semplice.
