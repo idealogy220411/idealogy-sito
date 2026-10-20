@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti – Idealogy</title>
+<meta name="description" content="Contatta Idealogy: telefono 0575 403643, info@idealogy.it, assistenza tecnica e sede di Arezzo. Scrivici dal modulo: ti rispondiamo entro un giorno lavorativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/sito.css">
+<style>
+/* Pagina Contatti: parti proprie (le parti comuni sono in assets/sito.css) */
+/* Testata */
+.pg-hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.pg-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#26306A 1.3px,transparent 1.6px);background-size:28px 28px;opacity:.7}
+.pg-hero::after{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,245,.45),rgba(61,107,245,0) 65%)}
+.pg-hero-in{position:relative;z-index:1;max-width:var(--wrap);margin:0 auto;padding:72px 24px 64px}
+.pg-hero .eyebrow{color:var(--sun)}
+.pg-hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;font-weight:800;letter-spacing:-2px}
+.pg-lead{margin:20px 0 0;font-size:19px;color:var(--on-dark);max-width:620px}
+.pg-act{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+
+/* Modulo e recapiti */
+.ct-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+.ct-card .field,.ct-card .field input,.ct-card .field select,.ct-card .field textarea{min-width:0}
+.ct-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px;scroll-margin-top:24px}
+.ct-card h2{font-size:30px;line-height:1.1;font-weight:800}
+.ct-intro{margin:12px 0 22px;color:var(--ink-2);font-size:15px}
+.ct-card .sent{margin-top:0}
+.info{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.info li{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.info-ico{flex:0 0 44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.info h3{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
+.info p,.info address{font-size:15px;color:var(--ink-2);font-style:normal}
+.info-big,.info-big:hover{font-size:19px;font-weight:700;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.info-big:hover{text-decoration:underline}
+.info .info-val{font-size:17px;font-weight:600;color:var(--ink)}
+.info .more{margin-top:8px}
+.info .info-dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.info-dark h3{color:var(--sun)}
+.info-dark p{color:var(--on-dark)}
+.info-dark .info-big,.info-dark .info-big:hover{color:#fff}
+
+/* Fascia verso la verifica della copertura */
+.band{background:var(--sun);color:var(--navy)}
+.band-in{max-width:var(--wrap);margin:0 auto;padding:40px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.band p{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.5px}
+
+/* Misure dello schermo */
+@media (max-width: 960px){.ct-grid{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 640px){.pg-hero-in{padding:44px 16px 40px}.ct-card{padding:24px}.info{grid-template-columns:1fr}.band-in{padding:32px 16px}}
+</style>
+</head>
+<body>
+<a href="#contenuto" class="skip">Salta al contenuto</a>
+
+<!-- Barra dei contatti -->
+<div class="topbar">
+  <div class="tb-wrap">
+    <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
+    <div class="tb-act">
+      <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
+      <a href="#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+    </div>
+  </div>
+</div>
+
+<!-- Intestazione -->
+<header class="hdr">
+  <div class="hdr-wrap">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#F2C94C"><circle cx="17" cy="4" r="2.6"/><circle cx="11" cy="10" r="2.6"/><circle cx="17" cy="10" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="5" cy="17" r="2.6"/><circle cx="11" cy="17" r="2.6"/><circle cx="23" cy="17" r="2.6"/><circle cx="29" cy="17" r="2.6"/><circle cx="11" cy="24" r="2.6"/><circle cx="17" cy="24" r="2.6"/><circle cx="23" cy="24" r="2.6"/><circle cx="17" cy="30" r="2.6"/></g><rect x="15.6" y="14" width="2.8" height="7" rx="1.4" fill="#FFFFFF"/></svg>
+      <span class="logo-n"><span class="logo-t">idealogy</span><span class="logo-s">COMMUNICATIONS AND CLOUD COMPUTING</span></span>
+    </a>
+    <nav class="nav-desk" aria-label="Menu principale">
+      <ul>
+        <li><a href="../" class="nav-a">Home</a></li>
+        <li class="has-drop" id="voce-servizi">
+          <button type="button" class="nav-a" id="btn-servizi" aria-expanded="false" aria-controls="menu-servizi">Servizi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="menu-servizi" hidden>
+            <ul>
+              <li><a href="https://www.idealogy.it/connettivita-fibra/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Connettività in fibra</strong><span class="sub">FTTH fino a 10 Gbit/s, FTTO, GBE</span></span></a></li>
+              <li><a href="https://www.idealogy.it/telefonia-voip/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Telefonia VoIP</strong><span class="sub">Chiamate HD, numero conservato</span></span></a></li>
+              <li><a href="https://www.idealogy.it/centralino-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><span><strong>Centralino in cloud</strong><span class="sub">Idealogy PBX, app e IVR</span></span></a></li>
+              <li><a href="https://www.idealogy.it/intelligenza-artificiale/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>Intelligenza artificiale</strong><span class="sub">Idealogylogòs, voicebot e chatbot</span></span></a></li>
+              <li><a href="https://www.idealogy.it/siti-web-domini-email/" class="drop-a"><span class="ico bg-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong>Web, domini ed email</strong><span class="sub">Siti, e-commerce, caselle</span></span></a></li>
+              <li><a href="https://www.idealogy.it/datacenter-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span><span><strong>Datacenter e cloud</strong><span class="sub">IaaS, SaaS e hosting</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="https://www.idealogy.it/chi-siamo/" class="nav-a">Chi siamo</a></li>
+        <li><a href="https://www.idealogy.it/assistenza/" class="nav-a">Assistenza</a></li>
+        <li><a href="./" class="nav-a nav-on" aria-current="page">Contatti</a></li>
+      </ul>
+    </nav>
+    <a href="../#verifica" class="cta hdr-cta">Verifica copertura</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+      <svg class="ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-chiudi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menù per il telefono -->
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+    <ul>
+      <li><a href="../" class="mob-a">Home</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-servizi-mob" aria-expanded="false" aria-controls="sub-servizi-mob">Servizi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-servizi-mob" hidden>
+          <li><a href="https://www.idealogy.it/connettivita-fibra/">Connettività in fibra</a></li>
+          <li><a href="https://www.idealogy.it/telefonia-voip/">Telefonia VoIP</a></li>
+          <li><a href="https://www.idealogy.it/centralino-cloud/">Centralino in cloud</a></li>
+          <li><a href="https://www.idealogy.it/intelligenza-artificiale/">Intelligenza artificiale</a></li>
+          <li><a href="https://www.idealogy.it/siti-web-domini-email/">Web, domini ed email</a></li>
+          <li><a href="https://www.idealogy.it/datacenter-cloud/">Datacenter e cloud</a></li>
+        </ul>
+      </li>
+      <li><a href="https://www.idealogy.it/chi-siamo/" class="mob-a">Chi siamo</a></li>
+      <li><a href="https://www.idealogy.it/assistenza/" class="mob-a">Assistenza</a></li>
+      <li><a href="./" class="mob-a" aria-current="page">Contatti</a></li>
+    </ul>
+    <a href="../#verifica" class="mob-cta">Verifica copertura</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<!-- Testata -->
+<section class="pg-hero" aria-labelledby="pg-title">
+  <div class="pg-hero-in">
+    <p class="eyebrow">●●● CONTATTI</p>
+    <h1 id="pg-title">Parliamone.</h1>
+    <p class="pg-lead">Informazioni, preventivi, demo o assistenza: scrivici dal modulo o chiamaci. Ti rispondiamo entro un giorno lavorativo.</p>
+    <div class="pg-act">
+      <a href="tel:+390575403643" class="cta btn btn-sun">Chiama lo 0575 403643</a>
+      <a href="mailto:info@idealogy.it" class="btn btn-ghost">info@idealogy.it</a>
+    </div>
+  </div>
+</section>
+
+<!-- Modulo e recapiti -->
+<section class="sec ct-grid" aria-label="Modulo e recapiti">
+  <div class="ct-card" id="modulo" data-modulo>
+    <div data-da-inviare>
+      <h2 id="ct-title">Scrivici</h2>
+      <p class="ct-intro">Raccontaci di cosa hai bisogno: ti ricontattiamo noi.</p>
+      <form class="ct-form" data-invio action="../invia.php" method="post" aria-labelledby="ct-title">
+        <input type="hidden" name="pagina" value="contatti">
+        <div class="field"><label for="c-nome">Nome e cognome <span class="req" aria-hidden="true">*</span></label><input id="c-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="fields">
+          <div class="field f-email"><label for="c-email">Email <span class="req" aria-hidden="true">*</span></label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field f-tel"><label for="c-tel">Telefono</label><input id="c-tel" name="telefono" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="c-azienda">Azienda</label><input id="c-azienda" name="azienda" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="c-arg">Argomento</label>
+          <select id="c-arg" name="argomento">
+            <option>Informazioni commerciali</option><option>Verifica di copertura</option><option>Centralino Idealogy PBX</option><option>Demo Idealogylogòs (IA)</option><option>Assistenza tecnica</option><option>Altro</option>
+          </select></div>
+        <div class="field"><label for="c-msg">Messaggio <span class="req" aria-hidden="true">*</span></label><textarea id="c-msg" name="messaggio" rows="6" required></textarea></div>
+        <div class="check"><input id="c-priv" name="privacy" type="checkbox" required><label for="c-priv">Ho letto l'<a href="https://www.idealogy.it/privacy-policy/">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato. <span class="req" aria-hidden="true">*</span></label></div>
+        <div class="hp" aria-hidden="true"><label for="c-sito">Non compilare questo campo</label><input id="c-sito" name="sito" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="form-err" role="alert" hidden></p>
+        <button type="submit" class="cta btn-send">Invia il messaggio</button>
+        <p class="note">I campi con <span class="req" aria-hidden="true">*</span><span class="sr">asterisco</span> sono obbligatori.</p>
+      </form>
+    </div>
+    <div class="sent" data-inviato role="status" tabindex="-1" hidden>
+      <span class="sent-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <p class="sent-t">Messaggio inviato</p>
+      <p class="sent-d">Grazie! Ti ricontattiamo al più presto.</p>
+      <button type="button" class="btn-dark" data-di-nuovo>Scrivi un altro messaggio</button>
+    </div>
+  </div>
+
+  <ul class="info" aria-label="Recapiti">
+    <li>
+      <span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <div><h3>TELEFONO</h3><a href="tel:+390575403643" class="info-big">+39 0575 403643</a></div>
+    </li>
+    <li>
+      <span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <div><h3>EMAIL</h3><a href="mailto:info@idealogy.it" class="info-big">info@idealogy.it</a></div>
+    </li>
+    <li class="info-dark">
+      <span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span>
+      <div><h3>ASSISTENZA TECNICA</h3><a href="mailto:assistenza@idealogy.it" class="info-big">assistenza@idealogy.it</a><p>Lun–Ven 9:00–12:30 · 15:00–18:00</p></div>
+    </li>
+    <li>
+      <span class="info-ico bg-navy"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+      <div><h3>PEC</h3><p class="info-val">idealogy@pec.it</p></div>
+    </li>
+    <li>
+      <span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <div><h3>SEDE</h3><address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Via%20XXV%20Aprile%2012%2C%2052100%20Arezzo" class="more">Apri la mappa →</a></div>
+    </li>
+    <li>
+      <span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></span>
+      <div><h3>DATI PER LA FATTURAZIONE</h3><p class="info-val">P.IVA 02074470515</p><p>Codice univoco KRRH6B9</p></div>
+    </li>
+  </ul>
+</section>
+
+<!-- Verifica della copertura -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band-in">
+    <p id="band-title">Vuoi sapere se la fibra arriva da te?</p>
+    <a href="../#verifica" class="btn btn-navy">Verifica la copertura →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Piede -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-logo">idealogy</p>
+      <address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address>
+    </div>
+    <nav aria-label="Servizi">
+      <p class="foot-h">Servizi</p>
+      <ul>
+        <li><a href="https://www.idealogy.it/connettivita-fibra/">Connettività in fibra</a></li>
+        <li><a href="https://www.idealogy.it/telefonia-voip/">Telefonia VoIP</a></li>
+        <li><a href="https://www.idealogy.it/centralino-cloud/">Centralino in cloud</a></li>
+        <li><a href="https://www.idealogy.it/intelligenza-artificiale/">Intelligenza artificiale</a></li>
+        <li><a href="https://www.idealogy.it/siti-web-domini-email/">Web, domini ed email</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contatti</p>
+      <p class="foot-p">Tel. <a href="tel:+390575403643" class="w">+39 0575 403643</a><br><a href="mailto:info@idealogy.it" class="w">info@idealogy.it</a><br>PEC idealogy@pec.it</p>
+    </div>
+    <div>
+      <p class="foot-h">Assistenza tecnica</p>
+      <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
+    <p class="foot-links"><a href="https://www.idealogy.it/privacy-policy/">Privacy</a><a href="https://www.idealogy.it/cookie-policy/">Cookie</a><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="../assets/sito.js"></script>
+<script>
+/* Richieste di demo dalla home: l'argomento è già scelto */
+const demo={pbx:'Centralino Idealogy PBX',logos:'Demo Idealogylogòs (IA)'}[new URLSearchParams(location.search).get('demo')];
+if(demo) document.getElementById('c-arg').value=demo;
+</script>
+</body>
+</html>

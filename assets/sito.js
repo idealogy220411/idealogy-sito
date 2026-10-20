@@ -1,0 +1,69 @@
+/* Sito Idealogy: comportamenti comuni a tutte le pagine (menù, menù a cassetto, modulo «Scrivi», invio dei moduli, Esc).
+   Le icone sono <svg>: per nasconderle serve l'attributo hidden (la proprietà .hidden esiste solo sugli elementi HTML) */
+
+/* Menù Servizi: si apre col clic, si chiude uscendo col mouse */
+const btnServ=document.getElementById('btn-servizi'), menuServ=document.getElementById('menu-servizi');
+function servizi(apri){ menuServ.hidden=!apri; btnServ.setAttribute('aria-expanded',apri); }
+btnServ.addEventListener('click',()=>servizi(menuServ.hidden));
+document.getElementById('voce-servizi').addEventListener('mouseleave',()=>servizi(false));
+
+/* Menù a cassetto (telefono e tablet) */
+const burger=document.getElementById('burger'), menuMob=document.getElementById('menu-mobile');
+function mobile(apri){
+  menuMob.hidden=!apri;
+  burger.setAttribute('aria-expanded',apri);
+  burger.setAttribute('aria-label',apri?'Chiudi il menu':'Apri il menu');
+  burger.querySelector('.ico-menu').toggleAttribute('hidden',apri);
+  burger.querySelector('.ico-chiudi').toggleAttribute('hidden',!apri);
+}
+burger.addEventListener('click',()=>mobile(menuMob.hidden));
+menuMob.querySelector('.mob-cta').addEventListener('click',()=>mobile(false));
+const btnServMob=document.getElementById('btn-servizi-mob'), subMob=document.getElementById('sub-servizi-mob');
+btnServMob.addEventListener('click',()=>{ subMob.hidden=!subMob.hidden; btnServMob.setAttribute('aria-expanded',!subMob.hidden); });
+
+/* Modulo «Scrivi» a comparsa: c'è nelle pagine che lo hanno; in Contatti «Scrivi» porta al modulo della pagina */
+const modulo=document.getElementById('contatti'), apriCt=document.getElementById('apri-contatti');
+function contatti(apri){
+  modulo.hidden=!apri;
+  if(apri){ mostraModulo(modulo); mobile(false); document.getElementById('dialogo').focus(); }
+  else apriCt.focus();
+}
+if(modulo){
+  apriCt.addEventListener('click',e=>{ e.preventDefault(); contatti(true); });
+  modulo.querySelectorAll('[data-chiudi]').forEach(b=>b.addEventListener('click',()=>contatti(false)));
+}
+
+/* Moduli di contatto: inviano a invia.php senza cambiare pagina.
+   Un modulo senza action (anteprima pubblicata) non invia niente e mostra solo la conferma. */
+function mostraModulo(box){ box.querySelector('[data-da-inviare]').hidden=false; box.querySelector('[data-inviato]').hidden=true; }
+document.querySelectorAll('form[data-invio]').forEach(f=>{
+  const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); err.hidden=true;
+    const testo=btn.textContent; btn.disabled=true; btn.textContent='Invio in corso…';
+    try{
+      if(f.getAttribute('action')){
+        const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+        const esito=await r.json().catch(()=>({}));
+        if(!r.ok||!esito.ok) throw new Error(esito.errore||'Il messaggio non è partito.');
+      }
+      f.reset();
+      box.querySelector('[data-da-inviare]').hidden=true;
+      const fatto=box.querySelector('[data-inviato]'); fatto.hidden=false; fatto.focus();
+    }catch(x){
+      err.textContent=(x instanceof TypeError?'Il messaggio non è partito: controlla la connessione.':x.message)+' Riprova, oppure chiama lo 0575 403643.';
+      err.hidden=false;
+    }finally{ btn.disabled=false; btn.textContent=testo; }
+  });
+});
+document.querySelectorAll('[data-di-nuovo]').forEach(b=>b.addEventListener('click',()=>{
+  const box=b.closest('[data-modulo]'); mostraModulo(box); box.querySelector('input:not([type="hidden"])').focus();
+}));
+
+/* Esc chiude il modulo «Scrivi», poi i menù aperti */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(modulo&&!modulo.hidden) contatti(false);
+  else if(!menuServ.hidden){ servizi(false); btnServ.focus(); }
+  else if(!menuMob.hidden){ mobile(false); burger.focus(); }
+});
