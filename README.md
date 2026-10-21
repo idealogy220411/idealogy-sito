@@ -9,6 +9,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `index.html` | Home page |
 | `contatti/index.html` | Pagina Contatti |
 | `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
+| `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
@@ -65,4 +66,5 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
+- Pagina Telefonia VoIP: testi dei passi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Link, numeri e dati aziendali (1000+ clienti, profili, contatti, P.IVA) sono quelli del design: da ricontrollare.

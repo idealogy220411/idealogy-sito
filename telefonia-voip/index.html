@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telefonia VoIP – Idealogy</title>
+<meta name="description" content="Telefonia VoIP per aziende: chiamate in HD, portabilità dei numeri anche da ISDN, numeri verdi, selezione passante, fax virtuale e telefoni configurati. Flat o a consumo.">
+<link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sito.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1130">
+<style>
+/* Pagina Telefonia VoIP: parti proprie (le parti comuni sono in assets/sito.css) */
+/* Testata: posizione delle schede sull'illustrazione */
+.t-ddi{left:30%;bottom:-2%;width:186px}.t-num{right:0;top:42%}.t-hd{left:34%;top:0}
+.t-hd .float-txt{gap:4px;line-height:1.1}
+
+/* Servizi */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.svc h3{margin:20px 0 6px;font-size:21px;font-weight:700}
+.svc p{color:var(--ink-2);font-size:15px}
+.svc-800{color:var(--sun);font-weight:800;font-size:15px}
+.consiglio{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;background:var(--navy);color:#fff;border-radius:20px;padding:24px 28px}
+.consiglio p{max-width:720px;color:var(--on-dark)}
+.consiglio strong{color:#fff}
+
+/* Flat o a consumo */
+.formule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:32px}
+.formula h3{margin:6px 0 10px;font-size:26px;font-weight:800}
+.formula p{color:var(--ink-2)}
+.formula-k{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
+.formula-sun{background:var(--sun);border-color:var(--sun)}
+.formula-sun .formula-k,.formula-sun p{color:var(--navy)}
+.formule-nota{margin-top:20px;font-size:15px}
+.formula-adatta{margin-top:14px;font-weight:600}
+
+/* Come si passa a Idealogy */
+.passi{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.passi li{display:flex;flex-direction:column;gap:12px}
+.passi h3{font-size:19px;font-weight:700}
+.passi p{color:var(--ink-2);font-size:15px}
+.passi .n{width:44px;height:44px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
+.n-sun{background:var(--sun);color:var(--navy)}.n-blue{background:var(--blue);color:#fff}.n-navy{background:var(--navy);color:#fff}.n-ok{background:var(--ok);color:#fff}
+
+/* Riquadro verso il centralino */
+.pbx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px}
+.pbx-txt{display:flex;gap:20px;align-items:flex-start;max-width:760px}
+.pbx h2{font-size:26px;line-height:1.2;font-weight:800;margin-bottom:6px}
+.pbx p{color:var(--ink-2)}
+.pbx-txt .svc-ico{flex:none}
+
+/* Domande frequenti */
+.checks{display:grid;gap:12px;margin-top:40px;max-width:880px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.acc summary{display:flex;align-items:center;gap:14px;padding:18px 22px;font-size:17px;font-weight:700;cursor:pointer;list-style:none;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--link);border-bottom:2.5px solid var(--link);transform:rotate(45deg);transition:transform .2s}
+.acc[open] summary::after{transform:rotate(-135deg)}
+.acc summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:20px}
+.acc>p{padding:0 22px 20px;color:var(--ink-2)}
+
+/* Misure dello schermo */
+@media (max-width: 1080px){.passi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 900px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 720px){.formule{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 560px){.svc-grid,.passi{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 640px){.acc summary{padding:16px 18px;font-size:16px}.pbx{padding:24px}.formula{padding:24px}}
+</style>
+</head>
+<body>
+<a href="#contenuto" class="skip">Salta al contenuto</a>
+
+<!-- Barra dei contatti -->
+<div class="topbar">
+  <div class="tb-wrap">
+    <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
+    <div class="tb-act">
+      <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
+      <a href="../contatti/#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+    </div>
+  </div>
+</div>
+
+<!-- Intestazione -->
+<header class="hdr">
+  <div class="hdr-wrap">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#F2C94C"><circle cx="17" cy="4" r="2.6"/><circle cx="11" cy="10" r="2.6"/><circle cx="17" cy="10" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="5" cy="17" r="2.6"/><circle cx="11" cy="17" r="2.6"/><circle cx="23" cy="17" r="2.6"/><circle cx="29" cy="17" r="2.6"/><circle cx="11" cy="24" r="2.6"/><circle cx="17" cy="24" r="2.6"/><circle cx="23" cy="24" r="2.6"/><circle cx="17" cy="30" r="2.6"/></g><rect x="15.6" y="14" width="2.8" height="7" rx="1.4" fill="#FFFFFF"/></svg>
+      <span class="logo-n"><span class="logo-t">idealogy</span><span class="logo-s">COMMUNICATIONS AND CLOUD COMPUTING</span></span>
+    </a>
+    <nav class="nav-desk" aria-label="Menu principale">
+      <ul>
+        <li><a href="../" class="nav-a">Home</a></li>
+        <li class="has-drop" id="voce-servizi">
+          <button type="button" class="nav-a nav-on" id="btn-servizi" aria-expanded="false" aria-controls="menu-servizi">Servizi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="menu-servizi" hidden>
+            <ul>
+              <li><a href="../connettivita-fibra/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Connettività in fibra</strong><span class="sub">FTTH, FTTC, FTTO e GBE</span></span></a></li>
+              <li><a href="../telefonia-voip/" class="drop-a" aria-current="page"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Telefonia VoIP</strong><span class="sub">Chiamate HD, numero conservato</span></span></a></li>
+              <li><a href="https://www.idealogy.it/centralino-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><span><strong>Centralino in cloud</strong><span class="sub">Idealogy PBX, app e IVR</span></span></a></li>
+              <li><a href="https://www.idealogy.it/intelligenza-artificiale/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>Intelligenza artificiale</strong><span class="sub">Idealogylogòs, voicebot e chatbot</span></span></a></li>
+              <li><a href="https://www.idealogy.it/siti-web-domini-email/" class="drop-a"><span class="ico bg-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong>Web, domini ed email</strong><span class="sub">Siti, e-commerce, caselle</span></span></a></li>
+              <li><a href="https://www.idealogy.it/datacenter-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span><span><strong>Datacenter e cloud</strong><span class="sub">IaaS, SaaS e hosting</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="https://www.idealogy.it/chi-siamo/" class="nav-a">Chi siamo</a></li>
+        <li><a href="../assistenza/" class="nav-a">Assistenza</a></li>
+        <li><a href="../contatti/" class="nav-a">Contatti</a></li>
+      </ul>
+    </nav>
+    <a href="../verifica-copertura/" class="cta hdr-cta">Verifica copertura</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+      <svg class="ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-chiudi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menù per il telefono -->
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+    <ul>
+      <li><a href="../" class="mob-a">Home</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-servizi-mob" aria-expanded="false" aria-controls="sub-servizi-mob">Servizi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-servizi-mob" hidden>
+          <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+          <li><a href="../telefonia-voip/" aria-current="page">Telefonia VoIP</a></li>
+          <li><a href="https://www.idealogy.it/centralino-cloud/">Centralino in cloud</a></li>
+          <li><a href="https://www.idealogy.it/intelligenza-artificiale/">Intelligenza artificiale</a></li>
+          <li><a href="https://www.idealogy.it/siti-web-domini-email/">Web, domini ed email</a></li>
+          <li><a href="https://www.idealogy.it/datacenter-cloud/">Datacenter e cloud</a></li>
+        </ul>
+      </li>
+      <li><a href="https://www.idealogy.it/chi-siamo/" class="mob-a">Chi siamo</a></li>
+      <li><a href="../assistenza/" class="mob-a">Assistenza</a></li>
+      <li><a href="../contatti/" class="mob-a">Contatti</a></li>
+    </ul>
+    <a href="../verifica-copertura/" class="mob-cta">Verifica copertura</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<!-- Testata -->
+<section class="pg-hero" aria-labelledby="pg-title">
+  <div class="pg-hero-in pg-split">
+    <div class="pg-txt">
+      <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>TELEFONIA VOIP</p>
+      <h1 id="pg-title" class="in d1">Chiamate chiare, numeri tuoi.</h1>
+      <p class="pg-lead in d2">Linee VoIP in HD con i numeri che hai già, anche da ISDN. Numeri verdi, selezione passante, fax virtuale e telefoni configurati da noi. Flat o a consumo, come preferisci.</p>
+      <div class="pg-act in d3">
+        <a href="../contatti/#modulo" class="cta btn btn-sun">Chiedi un preventivo</a>
+        <a href="tel:+390575403643" class="btn btn-ghost">0575 403643</a>
+      </div>
+    </div>
+    <div class="pg-art in pop">
+      <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="Il telefono dell'ufficio è collegato in VoIP alla sede, allo smartphone, al fax virtuale e al numero verde">
+        <circle cx="280" cy="220" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
+        <g class="spin-pg"><circle cx="280" cy="30" r="6" fill="#F2C94C"/><circle cx="470" cy="220" r="5" fill="#3D6BF5"/><circle cx="90" cy="220" r="4" fill="#FFFFFF"/></g>
+        <g stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".6"><path d="M280 220 L118 112"/><path d="M280 220 L442 112"/><path d="M280 220 L118 330"/><path d="M280 220 L442 330"/></g>
+        <g stroke="#FFE9A3" stroke-width="5" stroke-linecap="round" fill="none"><path class="pkt" d="M280 220 L118 112"/><path class="pkt k2" d="M280 220 L442 112"/><path class="pkt k3" d="M280 220 L118 330"/><path class="pkt k5" d="M280 220 L442 330"/></g>
+        <circle class="ping" cx="280" cy="220" r="66" fill="none" stroke="#F2C94C" stroke-width="2"/><circle class="ping p2" cx="280" cy="220" r="66" fill="none" stroke="#3D6BF5" stroke-width="2"/>
+        <circle cx="280" cy="220" r="66" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"/>
+        <g class="breathe">
+          <rect x="240" y="196" width="80" height="58" rx="10" fill="#FFFFFF"/>
+          <rect x="232" y="182" width="96" height="20" rx="10" fill="#F2C94C"/>
+          <rect x="250" y="208" width="30" height="20" rx="4" fill="#0B1130"/>
+          <g fill="#3D6BF5"><rect class="bar" x="255" y="214" width="4" height="10"/><rect class="bar b2" x="262" y="212" width="4" height="12" fill="#F2C94C"/><rect class="bar b3" x="269" y="215" width="4" height="9"/></g>
+          <g fill="#0B1130"><circle cx="292" cy="212" r="3"/><circle cx="304" cy="212" r="3"/><circle cx="292" cy="224" r="3"/><circle cx="304" cy="224" r="3"/><circle cx="292" cy="236" r="3"/><circle cx="304" cy="236" r="3"/><circle cx="262" cy="240" r="3"/><circle cx="274" cy="240" r="3"/></g>
+        </g>
+        <text x="280" y="310" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#9DB2FF" letter-spacing="1.5">VOIP HD</text>
+        <g><rect x="84" y="76" width="68" height="58" rx="6" fill="#2A3B8C"/><polygon points="84,76 96,66 162,66 152,76" fill="#3A4DAA"/>
+          <g fill="#5B7BF0"><rect x="94" y="86" width="12" height="9"/><rect x="112" y="86" width="12" height="9"/><rect x="94" y="102" width="12" height="9"/><rect x="130" y="102" width="12" height="9"/></g>
+          <g fill="#F2C94C"><rect class="win w2" x="130" y="86" width="12" height="9"/><rect class="win w4" x="112" y="102" width="12" height="9"/></g>
+          <rect x="110" y="118" width="16" height="16" fill="#0B1130"/></g>
+        <text x="118" y="156" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Sede</text>
+        <g class="ring r2"><rect x="420" y="70" width="44" height="80" rx="9" fill="#FFFFFF"/><rect x="426" y="80" width="32" height="56" rx="4" fill="#0B1130"/><g fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round"><path class="sig" d="M436 112a8 8 0 0 1 12 0"/><path class="sig s2" d="M432 106a14 14 0 0 1 20 0"/></g><circle cx="442" cy="118" r="2.4" fill="#F2C94C"/></g>
+        <text x="442" y="172" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Smartphone</text>
+        <g><path d="M90 300h42l14 14v46H90z" fill="#FFFFFF"/><path d="M132 300v14h14" fill="#C9D6FF"/><g fill="#B9C0DC"><rect x="98" y="322" width="38" height="4" rx="2"/><rect x="98" y="332" width="30" height="4" rx="2"/><rect x="98" y="342" width="36" height="4" rx="2"/></g><rect class="scan" x="98" y="314" width="16" height="3" rx="1.5" fill="#3D6BF5"/></g>
+        <text x="118" y="384" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Fax virtuale</text>
+        <g><rect x="402" y="306" width="80" height="46" rx="23" fill="#F2C94C"/><text x="442" y="336" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" font-weight="800" fill="#0B1130">800</text></g>
+        <text x="442" y="376" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Numero verde</text>
+      </svg>
+      <div class="pg-card t-ddi bob" aria-hidden="true">
+        <p class="card-k">SELEZIONE PASSANTE</p>
+        <p class="card-q">Chiamata diretta per Amministrazione</p>
+        <span class="prog"><i></i></span>
+      </div>
+      <div class="float t-num bob b-late" aria-hidden="true">
+        <span class="float-ico bg-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <span class="float-txt"><strong>Numero portato</strong><span class="ok-txt"><span class="pulse-g live-g"></span>linea attiva</span></span>
+      </div>
+      <div class="float t-hd bob b-mid" aria-hidden="true">
+        <span class="float-ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="float-txt"><strong>Chiamata in HD</strong><span class="eqs" aria-hidden="true"><span class="eq"></span><span class="eq e2"></span><span class="eq e3"></span><span class="eq e4"></span><span class="eq e5"></span></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Servizi -->
+<section class="sec" aria-labelledby="svc-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>I SERVIZI</p>
+  <h2 class="h-sec" id="svc-title">Tutta la telefonia dell'ufficio.</h2>
+  <p class="sec-sub">Linee, numeri e telefoni da un solo operatore, con un unico referente per dati e voce.</p>
+  <div class="svc-grid">
+    <article class="svc">
+      <span class="svc-ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <h3>Linee e numeri geografici</h3>
+      <p>Numeri fissi con il prefisso della tua città: nuovi oppure portati dal vecchio operatore, anche da ISDN.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-navy svc-800" aria-hidden="true">800</span>
+      <h3>Numeri verdi e speciali</h3>
+      <p>Numeri 800 e altri numeri non geografici, per farti chiamare gratis dai clienti.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12h6M10 12l5-6h5M10 12l5 6h5M10 12h10"/></svg></span>
+      <h3>Selezione passante</h3>
+      <p>Un numero diretto per ogni persona o reparto, oltre al numero principale dell'azienda.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></span>
+      <h3>Fax virtuale</h3>
+      <p>Mandi e ricevi i fax senza un apparecchio in ufficio.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span>
+      <h3>Telefoni in sede</h3>
+      <p>Telefoni fissi e cordless Yealink, Snom, Fanvil e Gigaset, forniti e configurati da noi.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 15v6M15 18h6"/></svg></span>
+      <h3>Linee su misura</h3>
+      <p>Quante linee voce e quanti numeri ti servono lo decidi tu, in base alle esigenze dell'azienda.</p>
+    </article>
+  </div>
+  <div class="consiglio">
+    <p><strong>Funziona su qualsiasi linea Internet.</strong> Ti consigliamo la fibra Idealogy: dati e voce con un solo operatore, e la qualità delle chiamate la controlliamo noi.</p>
+    <a href="../connettivita-fibra/" class="btn btn-sun">Scopri la fibra →</a>
+  </div>
+</section>
+
+<!-- Flat o a consumo -->
+<section class="sec-white" aria-labelledby="formule-title">
+  <div class="sec">
+    <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>FLAT O A CONSUMO</p>
+    <h2 class="h-sec" id="formule-title">Scegli come pagare le chiamate.</h2>
+    <div class="formule">
+      <article class="formula formula-sun">
+        <p class="formula-k">FLAT</p>
+        <h3>Sai sempre quanto spendi.</h3>
+        <p>Un canone fisso al mese per le chiamate.</p>
+        <p class="formula-adatta">Adatta a chi telefona molto.</p>
+      </article>
+      <article class="formula">
+        <p class="formula-k">A CONSUMO</p>
+        <h3>Paghi solo quello che usi.</h3>
+        <p>Paghi le chiamate che fai, senza un canone per il traffico.</p>
+        <p class="formula-adatta">Adatta a chi telefona poco.</p>
+      </article>
+    </div>
+    <p class="note formule-nota">Prezzi su preventivo: ti aiutiamo a scegliere la formula giusta. <a href="../contatti/#modulo">Chiedi un preventivo →</a></p>
+  </div>
+</section>
+
+<!-- Come si passa a Idealogy -->
+<section class="sec" aria-labelledby="passi-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>COME SI PASSA A IDEALOGY</p>
+  <h2 class="h-sec" id="passi-title">Cambi operatore, non numero.</h2>
+  <ol class="passi">
+    <li><span class="n n-sun">1</span><div><h3>Ci racconti cosa hai</h3><p>Numeri, linee e telefoni che usi oggi, e come telefona l'azienda.</p></div></li>
+    <li><span class="n n-blue">2</span><div><h3>Ti facciamo una proposta</h3><p>Flat o a consumo, i telefoni che servono e, se vuoi, la fibra.</p></div></li>
+    <li><span class="n n-navy">3</span><div><h3>Portiamo i numeri</h3><p>Ci occupiamo noi del passaggio con il vecchio operatore. I tempi dipendono dal tipo di numero: analogico o ISDN con un solo numero, ISDN con più numeri o selezione passante.</p></div></li>
+    <li><span class="n n-ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Sei operativo</h3><p>Configuriamo linee e telefoni: i clienti ti chiamano agli stessi numeri di sempre.</p></div></li>
+  </ol>
+</section>
+
+<!-- Verso il centralino -->
+<section class="sec-white" aria-label="Centralino in cloud">
+  <div class="sec">
+    <div class="pbx">
+      <div class="pbx-txt">
+        <span class="svc-ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span>
+        <div><h2>Hai più interni o vuoi rispondere anche dal cellulare?</h2><p>Con il centralino in cloud Idealogy PBX hai risponditore, code d'attesa e app per computer e smartphone, senza apparati da gestire in sede.</p></div>
+      </div>
+      <a href="https://www.idealogy.it/centralino-cloud/" class="btn btn-navy">Scopri il centralino →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Domande frequenti -->
+<section class="sec" aria-labelledby="faq-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>DOMANDE FREQUENTI</p>
+  <h2 class="h-sec" id="faq-title">Le domande sulla telefonia.</h2>
+  <div class="checks">
+    <details class="acc">
+      <summary>Posso tenere i miei numeri?</summary>
+      <p>Sì: portiamo i numeri dal vecchio operatore, anche da linee ISDN. I clienti continuano a chiamarti agli stessi numeri.</p>
+    </details>
+    <details class="acc">
+      <summary>Quanto ci vuole per portare i numeri?</summary>
+      <p>Dipende dal tipo di numero: un numero analogico o ISDN singolo, una linea ISDN con più numeri o una selezione passante hanno tempi diversi. Te li diciamo con la proposta.</p>
+    </details>
+    <details class="acc">
+      <summary>Serve la vostra fibra?</summary>
+      <p>No, la telefonia VoIP funziona su qualsiasi linea Internet. Ti consigliamo la fibra Idealogy perché così dati e voce sono seguiti da un solo operatore e la qualità delle chiamate la controlliamo noi.</p>
+    </details>
+    <details class="acc">
+      <summary>Quante linee e quanti numeri posso avere?</summary>
+      <p>Quanti ne servono: linee voce e numeri si decidono in base alle esigenze dell'azienda, e si possono aggiungere in seguito.</p>
+    </details>
+    <details class="acc">
+      <summary>Meglio flat o a consumo?</summary>
+      <p>La flat conviene a chi telefona molto, perché il costo è fisso. A consumo conviene a chi telefona poco. Ti aiutiamo a scegliere quando prepariamo il preventivo.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Fascia finale -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band-in">
+    <p id="band-title">Vuoi un preventivo per la telefonia?</p>
+    <a href="../contatti/#modulo" class="btn btn-navy">Scrivici →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Piede -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-logo">idealogy</p>
+      <address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address>
+    </div>
+    <nav aria-label="Servizi">
+      <p class="foot-h">Servizi</p>
+      <ul>
+        <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+        <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+        <li><a href="https://www.idealogy.it/centralino-cloud/">Centralino in cloud</a></li>
+        <li><a href="https://www.idealogy.it/intelligenza-artificiale/">Intelligenza artificiale</a></li>
+        <li><a href="https://www.idealogy.it/siti-web-domini-email/">Web, domini ed email</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contatti</p>
+      <p class="foot-p">Tel. <a href="tel:+390575403643" class="w">+39 0575 403643</a><br><a href="mailto:info@idealogy.it" class="w">info@idealogy.it</a><br>PEC idealogy@pec.it</p>
+    </div>
+    <div>
+      <p class="foot-h">Assistenza tecnica</p>
+      <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
+    <p class="foot-links"><a href="https://www.idealogy.it/privacy-policy/">Privacy</a><a href="https://www.idealogy.it/cookie-policy/">Cookie</a><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="../assets/sito.js"></script>
+</body>
+</html>
