@@ -41,7 +41,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 2. Carica **tutto il contenuto** di `pacchetto/` (o del file `pacchetto.zip` scompattato) nella cartella scelta, per esempio `/nuovo/`, compreso il file nascosto `.htaccess`: in FileZilla attiva «Server → Forza la visualizzazione dei file nascosti».
 3. Apri la cartella dal browser e prova pagine, menù e invio dei moduli.
 
-Cosa fa lo strumento: copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi superflui da HTML e CSS, aggiunge a `sito.css` e `sito.js` un numero di versione (il browser scarica subito i file nuovi) e scrive il `.htaccess` (Apache) con compressione, cache e intestazioni di sicurezza. Con `--prova` le pagine hanno anche «noindex»: Google non mette la cartella di prova nei risultati.
+Cosa fa lo strumento: copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi superflui da HTML e CSS, aggiunge a `sito.css` e `sito.js` un numero di versione (il browser scarica subito i file nuovi) e scrive il `.htaccess` (Apache) con compressione, cache e intestazioni di sicurezza (tra cui Content-Security-Policy: script, stili, font e immagini solo dal sito; HSTS solo in HTTPS). Con `--prova` le pagine hanno anche «noindex»: Google non mette la cartella di prova nei risultati.
 
 Senza `--prova` il file si chiama `htaccess-da-unire.txt`: la cartella principale di idealogy.it ha già un `.htaccess` del sito attuale, che non va sovrascritto; le righe vanno aggiunte a mano.
 
@@ -55,6 +55,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Verifica copertura (`pagina=verifica`): obbligatori nome, indirizzo, comune e almeno uno tra email e telefono; il messaggio è facoltativo. L'e-mail a info@ contiene anche CAP, provincia, persone che usano la rete, linea e operatore attuali e servizi di interesse.
 - Diventa partner (`pagina=partner`): obbligatori nome, azienda, email e consenso; partita IVA, zona, tipo di partner e attività facoltativi. L'e-mail va a info@ con oggetto «Partner: azienda – nome».
 - Non salva niente sul server: i dati vanno solo nell'e-mail.
+- Sicurezza: rifiuta gli invii che arrivano da altri siti (intestazione Origin), i campi mandati come elenco e i GET; niente a capo nelle intestazioni dell'e-mail; campo nascosto anti-spam.
 - Dalla home, «Richiedi una demo» apre Contatti con l'argomento già scelto (`?demo=pbx` o `?demo=logos`).
 
 ## Home page

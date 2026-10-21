@@ -42,6 +42,7 @@
 .chat .cli{align-self:flex-start;background:var(--surface);color:var(--ink);border-bottom-left-radius:4px}
 .chat .ia{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
 .chat .chi{display:block;font-size:11px;font-weight:700;letter-spacing:1px;opacity:.7;margin-bottom:2px}
+.chat .ia .chi{opacity:1}
 @keyframes riga{0%{opacity:0;transform:translateY(10px)}6%,92%{opacity:1;transform:none}100%{opacity:0}}
 .chat [data-n]{animation:riga 16s ease infinite both}
 .chat [data-n="2"]{animation-delay:1.6s}.chat [data-n="3"]{animation-delay:3.2s}.chat [data-n="4"]{animation-delay:4.8s}.chat [data-n="5"]{animation-delay:6.4s}
@@ -90,7 +91,7 @@
 <a href="#contenuto" class="skip">Salta al contenuto</a>
 
 <!-- Barra dei contatti -->
-<div class="topbar">
+<div class="topbar" role="region" aria-label="Contatti rapidi">
   <div class="tb-wrap">
     <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
     <div class="tb-act">
@@ -157,7 +158,7 @@
   </div>
 
   <!-- Menù per il telefono -->
-  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
     <ul>
       <li><a href="../" class="mob-a">Home</a></li>
       <li>

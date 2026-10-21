@@ -67,7 +67,7 @@
 <a href="#contenuto" class="skip">Salta al contenuto</a>
 
 <!-- Barra dei contatti -->
-<div class="topbar">
+<div class="topbar" role="region" aria-label="Contatti rapidi">
   <div class="tb-wrap">
     <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
     <div class="tb-act">
@@ -134,7 +134,7 @@
   </div>
 
   <!-- Menù per il telefono -->
-  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu per il telefono" hidden>
     <ul>
       <li><a href="../" class="mob-a">Home</a></li>
       <li>
@@ -241,7 +241,7 @@
           <div class="field f-tel"><label for="v-tel">Telefono</label><input id="v-tel" name="telefono" type="tel" autocomplete="tel"></div>
         </div>
         <p class="note f-nota">Scrivi almeno uno tra email e telefono <span class="req" aria-hidden="true">*</span></p>
-        <div class="field"><label for="v-indirizzo">Indirizzo della sede <span class="req" aria-hidden="true">*</span></label><input id="v-indirizzo" name="indirizzo" type="text" autocomplete="street-address" placeholder="Via, numero civico" required></div>
+        <div class="field"><label for="v-indirizzo">Indirizzo della sede <span class="req" aria-hidden="true">*</span></label><input id="v-indirizzo" name="indirizzo" type="text" autocomplete="address-line1" placeholder="Via, numero civico" required></div>
         <div class="fields">
           <div class="field f-cap"><label for="v-cap">CAP</label><input id="v-cap" name="cap" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}"></div>
           <div class="field f-comune"><label for="v-comune">Comune <span class="req" aria-hidden="true">*</span></label><input id="v-comune" name="comune" type="text" autocomplete="address-level2" required></div>

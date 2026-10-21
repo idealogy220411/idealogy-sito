@@ -205,7 +205,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 .info .more{margin-top:8px}
 .info .info-dark{background:var(--navy);border-color:var(--navy);color:#fff}
 .info-dark h3{color:var(--sun)}
-.info-dark p{color:var(--on-dark)}
+.info-dark p,.info-dark address{color:var(--on-dark)}
 .info-dark .info-big,.info-dark .info-big:hover,.info .info-dark .info-val{color:#fff}
 
 /* Pagine interne: fascia finale */

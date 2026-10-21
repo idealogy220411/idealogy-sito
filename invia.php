@@ -65,9 +65,16 @@ function rispondi(int $codice, string $errore = ''): void
 }
 
 // Toglie a capo e caratteri di controllo dai campi su una riga (niente intestazioni e-mail aggiunte di nascosto).
+// Valore di un campo come testo: un campo mandato come elenco (es. nome[]=…) vale vuoto.
+function campo(string $chiave): string
+{
+    $v = $_POST[$chiave] ?? '';
+    return is_string($v) ? $v : '';
+}
+
 function riga(string $chiave, int $max): string
 {
-    $v = trim((string)($_POST[$chiave] ?? ''));
+    $v = trim(campo($chiave));
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
     return mb_substr($v, 0, $max);
 }
@@ -82,8 +89,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     rispondi(405, 'Il modulo si invia solo dalla pagina.');
 }
 
+// I moduli si inviano solo dalle pagine di questo sito: si rifiuta chi arriva da un altro indirizzo.
+$origine = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origine !== '' && $origine !== 'null' && parse_url($origine, PHP_URL_HOST) !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
+    rispondi(403, 'Il modulo si invia solo dalle pagine del sito.');
+}
+
 // Campo nascosto: le persone non lo vedono, i programmi che mandano spam lo compilano. Si finge che sia andato tutto bene.
-if (trim((string)($_POST['sito'] ?? '')) !== '') {
+if (trim(campo('sito')) !== '') {
     rispondi(200);
 }
 
@@ -104,14 +117,14 @@ $linea = riga('linea', 30);
 $operatore = riga('operatore', 60);
 // Servizi di interesse (più scelte): si tengono solo quelli dell'elenco.
 $interessi = is_array($_POST['servizi'] ?? null)
-    ? array_values(array_intersect(SERVIZI, array_map('strval', $_POST['servizi'])))
+    ? array_values(array_intersect(SERVIZI, array_filter($_POST['servizi'], 'is_string')))
     : [];
 $piva = riga('piva', 11);
 $zona = riga('zona', 80);
 $tipoPartner = riga('tipo_partner', 40);
 $verifica = $pagina === 'verifica';
 $partner = $pagina === 'partner';
-$messaggio = trim(str_replace("\r\n", "\n", (string)($_POST['messaggio'] ?? '')));
+$messaggio = trim(str_replace("\r\n", "\n", campo('messaggio')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
 if ($nome === '') {
