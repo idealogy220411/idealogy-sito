@@ -13,7 +13,7 @@ RADICE = pathlib.Path(__file__).resolve().parent.parent
 TESTATA = ('<a href="#contenuto" class="skip">', '</header>')
 PIEDE = ('<!-- Piede -->', '</footer>')
 # pagine raggiungibili solo dal piede: nessuna voce del menù da evidenziare
-SOLO_PIEDE = {'privacy', 'cookie'}
+SOLO_PIEDE = set()
 
 
 def blocco(testo, inizio, fine):
