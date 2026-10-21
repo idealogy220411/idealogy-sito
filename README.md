@@ -8,7 +8,7 @@ Sito pubblico di Idealogy (idealogy.it).
 |---|---|
 | `index.html` | Home page |
 | `contatti/index.html` | Pagina Contatti |
-| `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTO, GBE, FTTC/VDSL), sempre inclusi, profili, come si parte |
+| `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
 | `assets/sito.js` | Comportamenti comuni: menù Servizi, menù a cassetto, modulo «Scrivi», invio dei moduli, tasto Esc |
@@ -45,7 +45,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 
 ## Prima di pubblicare il sito
 
-- Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]` (velocità di upload, velocità di FTTO e GBE, prezzi «da … € al mese + IVA», a chi è adatta ogni tecnologia, tecnologia del profilo Premium).
+- Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]`: prezzi «da … €» delle tre velocità FTTH, prezzo FTTC e prezzi dei profili Basic, Professional e Premium. FTTO, GBE e il profilo «Su progetto» restano «su progetto».
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
 - «Verifica gratis» apre https://www.idealogy.it/verifica-copertura/ con indirizzo e comune: quella pagina deve esistere.

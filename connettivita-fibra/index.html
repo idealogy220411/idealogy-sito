@@ -17,7 +17,7 @@
 .f-ftth{right:0;top:4%}.f-banda{left:0;top:36%}
 
 /* Tecnologie */
-.tec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.tec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
 .tec{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
 .tec-k{font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
 .tec h3{margin:6px 0 4px;font-size:21px;font-weight:700}
@@ -26,8 +26,10 @@
 .tec-dark .tec-k{color:var(--sun)}
 .tec-dark>p:last-child{color:var(--on-dark)}
 .tec-note{margin-top:16px}
-.tec-dati{margin:14px 0;display:grid;gap:6px;font-size:15px}
-.tec-dati div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.tec-cap{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-2)}
+.tec-dark .tec-cap{color:var(--on-dark)}
+.tec-dati{margin:8px 0 14px;display:grid;gap:6px;font-size:15px}
+.tec-dati div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .tec-dati dt{color:var(--ink-2)}
 .tec-dati dd{margin:0;font-weight:600;text-align:right}
 .tec-dark .tec-dati div{border-color:var(--navy-edge)}
@@ -36,7 +38,7 @@
 .tab-title{margin:48px 0 14px;font-size:21px;font-weight:700}
 .tab-box{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
 .tab-box:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.conf{width:100%;min-width:820px;border-collapse:collapse;font-size:15px}
+.conf{width:100%;min-width:860px;border-collapse:collapse;font-size:15px}
 .conf th,.conf td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .conf thead th{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-2);background:var(--bg)}
 .conf tbody th{font-weight:800}
@@ -59,9 +61,9 @@
 .n-sun{background:var(--sun);color:var(--navy)}.n-blue{background:var(--blue);color:#fff}.n-navy{background:var(--navy);color:#fff}
 
 /* Misure dello schermo */
-@media (max-width: 1080px){.tec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 900px){.incl{grid-template-columns:repeat(2,minmax(0,1fr))}.passi{grid-template-columns:minmax(0,1fr)}}
-@media (max-width: 560px){.tec-grid,.incl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 900px){.tec-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 560px){.incl{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -192,63 +194,66 @@
 <section class="sec" aria-labelledby="tec-title">
   <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>LE TECNOLOGIE</p>
   <h2 class="h-sec" id="tec-title">La fibra giusta per ogni sede.</h2>
-  <p class="sec-sub">Usiamo la tecnologia migliore disponibile al tuo indirizzo: la verifica della copertura ti dice quale. Le FTTH e FTTC arrivano fino in sede su una rete condivisa; FTTO e GBE sono collegamenti dedicati con banda minima garantita.</p>
+  <p class="sec-sub">Usiamo la tecnologia migliore disponibile al tuo indirizzo: la verifica della copertura ti dice quale. FTTH e FTTC usano una rete condivisa; FTTO e GBE sono collegamenti dedicati con banda garantita.</p>
   <div class="tec-grid">
     <article class="tec">
       <p class="tec-k">FTTH</p>
       <h3>Fibra fino in ufficio</h3>
+      <p class="tec-cap">Download / upload · prezzo al mese + IVA</p>
       <dl class="tec-dati">
-        <div><dt>Download</dt><dd>fino a 10 Gbit/s</dd></div>
-        <div><dt>Upload</dt><dd><span class="todo">[DA INSERIRE]</span></dd></div>
-        <div><dt>Prezzo</dt><dd>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</dd></div>
+        <div><dt>10 Gbit/s / 2 Gbit/s</dt><dd>da <span class="todo">[DA INSERIRE]</span> €</dd></div>
+        <div><dt>2,5 Gbit/s / 1 Gbit/s</dt><dd>da <span class="todo">[DA INSERIRE]</span> €</dd></div>
+        <div><dt>1 Gbit/s / 500 Mbit/s</dt><dd>da <span class="todo">[DA INSERIRE]</span> €</dd></div>
       </dl>
-      <p><strong>Adatta a:</strong> <span class="todo">[DA INSERIRE]</span></p>
+      <p><strong>Adatta a:</strong> uffici e studi, aziende con molti utenti, chi usa molto il cloud.</p>
     </article>
     <article class="tec">
       <p class="tec-k">FTTC</p>
       <h3>Fibra fino all'armadio</h3>
+      <p class="tec-cap">Download / upload · distanza dalla cabina</p>
       <dl class="tec-dati">
-        <div><dt>Download</dt><dd>fino a 200 Mbit/s</dd></div>
-        <div><dt>Upload</dt><dd><span class="todo">[DA INSERIRE]</span></dd></div>
+        <div><dt>200 / 20 Mbit/s</dt><dd>entro 250–300 m</dd></div>
+        <div><dt>100 / 20 Mbit/s</dt><dd>da 300 a 800 m</dd></div>
+        <div><dt>30 / 3 Mbit/s</dt><dd>oltre 800–1.000 m</dd></div>
         <div><dt>Prezzo</dt><dd>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</dd></div>
       </dl>
-      <p><strong>Adatta a:</strong> <span class="todo">[DA INSERIRE]</span></p>
+      <p><strong>Adatta a:</strong> soprattutto sedi a più di 800–1.000 m dalla cabina. Con la verifica di copertura ti suggeriamo il profilo giusto, che non sempre è il più veloce.</p>
     </article>
     <article class="tec tec-dark">
       <p class="tec-k">FTTO</p>
       <h3>Fibra dedicata, simmetrica</h3>
       <dl class="tec-dati">
-        <div><dt>Download</dt><dd><span class="todo">[DA INSERIRE]</span> garantiti</dd></div>
-        <div><dt>Upload</dt><dd><span class="todo">[DA INSERIRE]</span> garantiti</dd></div>
-        <div><dt>Prezzo</dt><dd>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</dd></div>
+        <div><dt>Download / upload</dt><dd>1 Gbit/s / 1 Gbit/s</dd></div>
+        <div><dt>Banda garantita</dt><dd>100 Mbit/s</dd></div>
+        <div><dt>Prezzo</dt><dd>su progetto</dd></div>
       </dl>
-      <p><strong>Adatta a:</strong> <span class="todo">[DA INSERIRE]</span></p>
+      <p><strong>Adatta a:</strong> aziende medie e grandi, aziende con più sedi.</p>
     </article>
     <article class="tec">
       <p class="tec-k">GBE</p>
       <h3>Gigabit Ethernet, simmetrica</h3>
       <dl class="tec-dati">
-        <div><dt>Download</dt><dd><span class="todo">[DA INSERIRE]</span> garantiti</dd></div>
-        <div><dt>Upload</dt><dd><span class="todo">[DA INSERIRE]</span> garantiti</dd></div>
-        <div><dt>Prezzo</dt><dd>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</dd></div>
+        <div><dt>Download / upload</dt><dd>10/10, 20/20 o 50/50 Mbit/s</dd></div>
+        <div><dt>Banda garantita</dt><dd>tutta</dd></div>
+        <div><dt>Prezzo</dt><dd>su progetto</dd></div>
       </dl>
-      <p><strong>Adatta a:</strong> <span class="todo">[DA INSERIRE]</span></p>
+      <p><strong>Adatta a:</strong> aziende medie e grandi, aziende con più sedi.</p>
     </article>
   </div>
 
   <h3 class="tab-title" id="conf-title">Confronto tra le tecnologie</h3>
   <div class="tab-box" role="region" aria-labelledby="conf-title" tabindex="0">
     <table class="conf">
-      <thead><tr><th scope="col">Tecnologia</th><th scope="col">La fibra arriva</th><th scope="col">Download</th><th scope="col">Upload</th><th scope="col">Banda garantita</th><th scope="col">Prezzo</th><th scope="col">Adatta a</th></tr></thead>
+      <thead><tr><th scope="col">Tecnologia</th><th scope="col">La fibra arriva</th><th scope="col">Download / upload</th><th scope="col">Banda garantita</th><th scope="col">Prezzo</th><th scope="col">Adatta a</th></tr></thead>
       <tbody>
-          <tr><th scope="row">FTTH</th><td>fino in sede</td><td>fino a 10 Gbit/s</td><td><span class="todo">[DA INSERIRE]</span></td><td>no</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td><span class="todo">[DA INSERIRE]</span></td></tr>
-          <tr><th scope="row">FTTC</th><td>fino all'armadio stradale</td><td>fino a 200 Mbit/s</td><td><span class="todo">[DA INSERIRE]</span></td><td>no</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td><span class="todo">[DA INSERIRE]</span></td></tr>
-          <tr><th scope="row">FTTO</th><td>fino in sede, dedicata</td><td><span class="todo">[DA INSERIRE]</span></td><td><span class="todo">[DA INSERIRE]</span></td><td>sì, simmetrica</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td><span class="todo">[DA INSERIRE]</span></td></tr>
-          <tr><th scope="row">GBE</th><td>fino in sede, dedicata</td><td><span class="todo">[DA INSERIRE]</span></td><td><span class="todo">[DA INSERIRE]</span></td><td>sì, simmetrica</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td><span class="todo">[DA INSERIRE]</span></td></tr>
+          <tr><th scope="row">FTTH</th><td>fino in sede</td><td>da 1 Gbit/s / 500 Mbit/s a 10 Gbit/s / 2 Gbit/s</td><td>no</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td>uffici e studi, aziende con molti utenti, chi usa molto il cloud</td></tr>
+          <tr><th scope="row">FTTC</th><td>fino all'armadio stradale</td><td>da 30 / 3 a 200 / 20 Mbit/s, in base alla distanza dalla cabina</td><td>no</td><td>da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</td><td>soprattutto sedi a più di 800–1.000 m dalla cabina</td></tr>
+          <tr><th scope="row">FTTO</th><td>fino in sede, dedicata</td><td>1 Gbit/s / 1 Gbit/s</td><td>100 Mbit/s</td><td>su progetto</td><td>aziende medie e grandi, aziende con più sedi</td></tr>
+          <tr><th scope="row">GBE</th><td>fino in sede, dedicata</td><td>10/10, 20/20 o 50/50 Mbit/s</td><td>tutta</td><td>su progetto</td><td>aziende medie e grandi, aziende con più sedi</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note tec-note">Velocità massime soggette a verifica di copertura. Prezzi IVA esclusa.</p>
+  <p class="note tec-note">Velocità massime soggette a verifica di copertura. Prezzi IVA esclusa. «Su progetto»: il prezzo dipende dalla zona, chiedici un preventivo.</p>
 </section>
 
 <!-- Sempre inclusi -->
@@ -275,8 +280,8 @@
   <div class="prof-grid">
     <article class="prof"><p class="prof-k">BASIC</p><h3>da 1 a 5 postazioni</h3><p class="prof-t">FTTC o FTTH</p><p class="prof-d">In base alla copertura. 1 linea voce, espandibile fino a 8.</p><p class="prof-p">da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</p></article>
     <article class="prof"><p class="prof-k">PROFESSIONAL</p><h3>da 5 a 10 postazioni</h3><p class="prof-t">FTTC (VDSL business)</p><p class="prof-d">Da 30 a 200 Mbit/s. 1 linea voce, espandibile fino a 8.</p><p class="prof-p">da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</p></article>
-    <article class="prof prof-dark"><p class="prof-k">PREMIUM</p><h3>da 10 a 30 postazioni</h3><p class="prof-t"><span class="todo">[DA INSERIRE]</span></p><p class="prof-d">Due linee separate: una per Internet, una dedicata alla voce. Linee espandibili fino a 8.</p><p class="prof-p">da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</p></article>
-    <article class="prof prof-sun"><p class="prof-k">SU PROGETTO</p><h3>realtà complesse e multisede</h3><p class="prof-t">FTTH, FTTO o GBE</p><p class="prof-d">FTTH fino a 10 Gbit/s, FTTO e GBE simmetriche, centralino cloud e servizi su misura.</p><p class="prof-p">da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</p></article>
+    <article class="prof prof-dark"><p class="prof-k">PREMIUM</p><h3>da 10 a 30 postazioni</h3><p class="prof-t">FTTH, FTTC o FTTO</p><p class="prof-d">Due linee separate: una per Internet, una dedicata alla voce. Linee espandibili fino a 8.</p><p class="prof-p">da <span class="todo">[DA INSERIRE]</span> € al mese + IVA</p></article>
+    <article class="prof prof-sun"><p class="prof-k">SU PROGETTO</p><h3>realtà complesse e multisede</h3><p class="prof-t">FTTH, FTTO o GBE</p><p class="prof-d">FTTH fino a 10 Gbit/s, FTTO e GBE simmetriche, centralino cloud e servizi su misura.</p><p class="prof-p">Prezzo su progetto</p></article>
   </div>
 </section>
 
