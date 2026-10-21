@@ -12,6 +12,8 @@ import re
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 TESTATA = ('<a href="#contenuto" class="skip">', '</header>')
 PIEDE = ('<!-- Piede -->', '</footer>')
+# pagine raggiungibili solo dal piede: nessuna voce del menù da evidenziare
+SOLO_PIEDE = {'privacy', 'cookie'}
 
 
 def blocco(testo, inizio, fine):
@@ -59,7 +61,7 @@ def main():
         for (inizio, fine), parte in zip((TESTATA, PIEDE), parti):
             i, j = blocco(nuovo, inizio, fine)
             nuovo = nuovo[:i] + adatta(parte, cartella) + nuovo[j:]
-        if 'aria-current="page"' not in nuovo.split('</header>')[0]:
+        if cartella not in SOLO_PIEDE and 'aria-current="page"' not in nuovo.split('</header>')[0]:
             print(f'ATTENZIONE: {cartella}/ non è una voce del menù: nessuna voce evidenziata')
         if nuovo != testo:
             pagina.write_text(nuovo, encoding='utf-8')

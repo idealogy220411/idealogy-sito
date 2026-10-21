@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy – Idealogy</title>
+<meta name="description" content="Informativa privacy del sito Idealogy: quali dati trattiamo, perché, come, per quanto tempo e quali sono i tuoi diritti.">
+<link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sito.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1130">
+<style>
+/* Pagina Privacy: parti proprie (le parti comuni sono in assets/sito.css) */
+/* Testata: posizione delle schede sull'illustrazione */
+.l-a{right:0;top:6%}.l-b{left:0;bottom:8%}
+
+/* Testo legale */
+.legale-in{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:48px;align-items:start}
+.indice{position:sticky;top:24px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.indice p{font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--ink-2);margin-bottom:10px}
+.indice ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.indice a{color:var(--ink);text-decoration:none}
+.indice a:hover{color:var(--link);text-decoration:underline}
+.legale{max-width:780px}
+.legale .bozza{background:var(--sun-soft,#FFF6D6);border:1px solid var(--sun);border-radius:16px;padding:16px 20px;margin-bottom:32px;font-size:15px}
+.legale h2{font-size:24px;line-height:1.25;font-weight:800;margin:36px 0 10px;scroll-margin-top:24px}
+.legale h2:first-of-type{margin-top:0}
+.legale p,.legale li{color:var(--ink-2)}
+.legale p+p,.legale ul+p{margin-top:12px}
+.legale ul{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
+.legale strong{color:var(--ink)}
+.legale .agg{margin-top:36px;font-size:14px}
+
+/* Misure dello schermo */
+@media (max-width: 900px){.legale-in{grid-template-columns:minmax(0,1fr);gap:28px}.indice{position:static}}
+</style>
+</head>
+<body>
+<a href="#contenuto" class="skip">Salta al contenuto</a>
+
+<!-- Barra dei contatti -->
+<div class="topbar">
+  <div class="tb-wrap">
+    <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
+    <div class="tb-act">
+      <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
+      <a href="../contatti/#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+    </div>
+  </div>
+</div>
+
+<!-- Intestazione -->
+<header class="hdr">
+  <div class="hdr-wrap">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#F2C94C"><circle cx="17" cy="4" r="2.6"/><circle cx="11" cy="10" r="2.6"/><circle cx="17" cy="10" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="5" cy="17" r="2.6"/><circle cx="11" cy="17" r="2.6"/><circle cx="23" cy="17" r="2.6"/><circle cx="29" cy="17" r="2.6"/><circle cx="11" cy="24" r="2.6"/><circle cx="17" cy="24" r="2.6"/><circle cx="23" cy="24" r="2.6"/><circle cx="17" cy="30" r="2.6"/></g><rect x="15.6" y="14" width="2.8" height="7" rx="1.4" fill="#FFFFFF"/></svg>
+      <span class="logo-n"><span class="logo-t">idealogy</span><span class="logo-s">COMMUNICATIONS AND CLOUD COMPUTING</span></span>
+    </a>
+    <nav class="nav-desk" aria-label="Menu principale">
+      <ul>
+        <li><a href="../" class="nav-a">Home</a></li>
+        <li class="has-drop" id="voce-servizi">
+          <button type="button" class="nav-a" id="btn-servizi" aria-expanded="false" aria-controls="menu-servizi">Servizi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="menu-servizi" hidden>
+            <ul>
+              <li><a href="../connettivita-fibra/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Connettività in fibra</strong><span class="sub">FTTH, FTTC, FTTO e GBE</span></span></a></li>
+              <li><a href="../telefonia-voip/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Telefonia VoIP</strong><span class="sub">Chiamate HD, numero conservato</span></span></a></li>
+              <li><a href="../centralino-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><span><strong>Centralino in cloud</strong><span class="sub">Idealogy PBX, app e IVR</span></span></a></li>
+              <li><a href="../intelligenza-artificiale/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>Intelligenza artificiale</strong><span class="sub">Idealogylogòs, voicebot e chatbot</span></span></a></li>
+              <li><a href="../siti-web-domini-email/" class="drop-a"><span class="ico bg-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong>Web, domini ed email</strong><span class="sub">Siti, e-commerce, caselle</span></span></a></li>
+              <li><a href="../datacenter-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span><span><strong>Datacenter e cloud</strong><span class="sub">Server virtuali, backup, housing</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="https://www.idealogy.it/chi-siamo/" class="nav-a">Chi siamo</a></li>
+        <li><a href="../assistenza/" class="nav-a">Assistenza</a></li>
+        <li class="has-drop drop-dx" id="voce-contatti">
+          <button type="button" class="nav-a" id="btn-contatti" aria-expanded="false" aria-controls="menu-contatti">Contatti<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop drop-1" id="menu-contatti" hidden>
+            <ul>
+              <li><a href="../contatti/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><strong>Contatti</strong><span class="sub">Scrivici, chiamaci, sede</span></span></a></li>
+              <li><a href="../diventa-partner/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M17 8v6M14 11h6"/></svg></span><span><strong>Diventa partner</strong><span class="sub">Installatori, integratori, agenti</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <a href="../verifica-copertura/" class="cta hdr-cta">Verifica copertura</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+      <svg class="ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-chiudi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menù per il telefono -->
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+    <ul>
+      <li><a href="../" class="mob-a">Home</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-servizi-mob" aria-expanded="false" aria-controls="sub-servizi-mob">Servizi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-servizi-mob" hidden>
+          <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+          <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+          <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+          <li><a href="../intelligenza-artificiale/">Intelligenza artificiale</a></li>
+          <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+          <li><a href="../datacenter-cloud/">Datacenter e cloud</a></li>
+        </ul>
+      </li>
+      <li><a href="https://www.idealogy.it/chi-siamo/" class="mob-a">Chi siamo</a></li>
+      <li><a href="../assistenza/" class="mob-a">Assistenza</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-contatti-mob" aria-expanded="false" aria-controls="sub-contatti-mob">Contatti<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-contatti-mob" hidden>
+          <li><a href="../contatti/">Contatti</a></li>
+          <li><a href="../diventa-partner/">Diventa partner</a></li>
+        </ul>
+      </li>
+    </ul>
+    <a href="../verifica-copertura/" class="mob-cta">Verifica copertura</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<!-- Testata -->
+<section class="pg-hero" aria-labelledby="pg-title">
+  <div class="pg-hero-in pg-split">
+    <div class="pg-txt">
+      <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>PRIVACY</p>
+      <h1 id="pg-title" class="in d1">I tuoi dati, trattati con cura.</h1>
+      <p class="pg-lead in d2">Come usiamo i dati che ci lasci quando visiti il sito, ci scrivi o compili un modulo, e quali sono i tuoi diritti.</p>
+      <div class="pg-act in d3">
+        <a href="#indice" class="cta btn btn-sun">Leggi l'informativa</a>
+        <a href="mailto:info@idealogy.it" class="btn btn-ghost">info@idealogy.it</a>
+      </div>
+    </div>
+    <div class="pg-art in pop">
+      <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="Un modulo con i dati personali protetto da uno scudo con lucchetto">
+        <circle cx="280" cy="220" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
+        <g class="spin-pg"><circle cx="280" cy="30" r="6" fill="#F2C94C"/><circle cx="470" cy="220" r="5" fill="#3D6BF5"/><circle cx="90" cy="220" r="4" fill="#FFFFFF"/></g>
+        <g class="bob"><rect x="150" y="96" width="190" height="244" rx="14" fill="#FFFFFF"/>
+          <rect x="170" y="120" width="96" height="10" rx="5" fill="#0B1130"/>
+          <g fill="#E6EAF7"><rect x="170" y="148" width="150" height="26" rx="6"/><rect x="170" y="186" width="150" height="26" rx="6"/><rect x="170" y="224" width="150" height="26" rx="6"/></g>
+          <g fill="#B9C0DC"><rect x="180" y="158" width="70" height="6" rx="3"/><rect x="180" y="196" width="90" height="6" rx="3"/><rect x="180" y="234" width="56" height="6" rx="3"/></g>
+          <rect x="170" y="266" width="16" height="16" rx="4" fill="#22A559"/><path d="M174 274l3 3 6-6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+          <rect x="194" y="270" width="110" height="7" rx="3.5" fill="#B9C0DC"/>
+          <rect x="170" y="296" width="150" height="26" rx="13" fill="#0B1130"/>
+          <rect class="scan" x="180" y="166" width="24" height="3" rx="1.5" fill="#3D6BF5"/></g>
+        <circle class="ping" cx="370" cy="262" r="58" fill="none" stroke="#F2C94C" stroke-width="2"/><circle class="ping p2" cx="370" cy="262" r="58" fill="none" stroke="#3D6BF5" stroke-width="2"/>
+        <g class="breathe"><path d="M370 196l58 22v40c0 32-25 60-58 66-33-6-58-34-58-66v-40z" fill="#1A2350" stroke="#3D6BF5" stroke-width="4"/>
+          <rect x="348" y="250" width="44" height="34" rx="6" fill="#F2C94C"/><path d="M356 250v-10a14 14 0 0 1 28 0v10" fill="none" stroke="#F2C94C" stroke-width="5"/><circle cx="370" cy="265" r="5" fill="#0B1130"/></g>
+        <text x="370" y="352" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#C9D6FF" letter-spacing="1.5">GDPR</text>
+      </svg>
+      <div class="float l-a bob b-late" aria-hidden="true">
+        <span class="float-ico bg-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <span class="float-txt"><strong>Nessun dato venduto</strong><span class="ok-txt"><span class="pulse-g live-g"></span>usati solo per risponderti</span></span>
+      </div>
+      <div class="float l-b bob b-mid" aria-hidden="true">
+        <span class="float-ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <span class="float-txt"><strong>Moduli del sito</strong><span>arrivano solo via e-mail</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Informativa -->
+<section class="sec" aria-labelledby="indice-title">
+  <div class="legale-in">
+    <nav class="indice" id="indice" aria-labelledby="indice-title">
+      <p id="indice-title">INDICE</p>
+      <ol>
+        <li><a href="#titolare">Titolare del trattamento</a></li>
+        <li><a href="#dati">Quali dati trattiamo</a></li>
+        <li><a href="#finalita">Perché li trattiamo</a></li>
+        <li><a href="#modalita">Come li trattiamo</a></li>
+        <li><a href="#destinatari">A chi li comunichiamo</a></li>
+        <li><a href="#conservazione">Per quanto tempo</a></li>
+        <li><a href="#diritti">I tuoi diritti</a></li>
+        <li><a href="#cookie">Cookie</a></li>
+      </ol>
+    </nav>
+    <div class="legale">
+      <p class="bozza"><strong>Bozza da far controllare.</strong> Questo testo va verificato dal consulente privacy prima della pubblicazione. Le parti in rosso sono da completare.</p>
+
+      <h2 id="titolare">1. Titolare del trattamento</h2>
+      <p>Il titolare del trattamento dei dati è <strong>Idealogy S.r.l.</strong>, Via XXV Aprile 12, 52100 Arezzo, P.IVA 02074470515.</p>
+      <p>Per qualsiasi domanda sui tuoi dati puoi scrivere a <a href="mailto:info@idealogy.it">info@idealogy.it</a> o alla PEC idealogy@pec.it.</p>
+      <p>Responsabile della protezione dei dati (DPO), se nominato: <span class="todo">[DA INSERIRE]</span></p>
+
+      <h2 id="dati">2. Quali dati trattiamo</h2>
+      <p><strong>Dati di navigazione.</strong> Quando visiti il sito, il server che lo ospita registra automaticamente alcune informazioni tecniche, come l'indirizzo IP, la data e l'ora della visita e la pagina richiesta. Servono per il funzionamento e la sicurezza del sito.</p>
+      <p><strong>Dati che ci lasci tu.</strong> Quando compili un modulo del sito (Scrivi, Contatti, Assistenza, Verifica copertura, Diventa partner) o ci scrivi un'e-mail, trattiamo i dati che inserisci, per esempio:</p>
+      <ul>
+        <li>nome e cognome, e-mail e telefono;</li>
+        <li>azienda, partita IVA e zona in cui lavori;</li>
+        <li>indirizzo della sede, linea e operatore attuali, servizi di interesse;</li>
+        <li>il messaggio e le informazioni che scegli di scriverci.</li>
+      </ul>
+      <p>Ti chiediamo di non inserire nei moduli dati particolari (per esempio sulla salute) se non sono necessari per la tua richiesta.</p>
+
+      <h2 id="finalita">3. Perché li trattiamo</h2>
+      <ul>
+        <li><strong>Rispondere alle tue richieste</strong> di informazioni, preventivi, demo e verifiche di copertura: la base giuridica è l'esecuzione di misure precontrattuali richieste da te (art. 6.1.b GDPR).</li>
+        <li><strong>Fornirti assistenza</strong> sui servizi che hai con noi: la base giuridica è l'esecuzione del contratto (art. 6.1.b GDPR).</li>
+        <li><strong>Valutare le candidature dei partner:</strong> misure precontrattuali richieste da te (art. 6.1.b GDPR).</li>
+        <li><strong>Far funzionare il sito e proteggerlo</strong> da abusi: legittimo interesse del titolare (art. 6.1.f GDPR).</li>
+        <li><strong>Rispettare obblighi di legge</strong>, per esempio fiscali o richieste delle autorità (art. 6.1.c GDPR).</li>
+      </ul>
+      <p>Non usiamo i tuoi dati per inviarti pubblicità senza il tuo consenso e non li vendiamo né li cediamo ad altri.</p>
+
+      <h2 id="modalita">4. Come li trattiamo</h2>
+      <p>I moduli del sito non salvano i dati sul server: li inviano per e-mail ai nostri indirizzi aziendali (info@idealogy.it e, per l'assistenza, assistenza@idealogy.it). Da lì li gestisce solo il personale autorizzato.</p>
+      <p>Usiamo misure tecniche e organizzative adeguate per proteggere i dati da accessi non autorizzati, perdita o modifica.</p>
+
+      <h2 id="destinatari">5. A chi li comunichiamo</h2>
+      <p>I dati sono trattati dal personale di Idealogy autorizzato. Possono trattarli anche fornitori che ci danno servizi tecnici (per esempio la posta elettronica o l'ospitalità del sito), nominati responsabili del trattamento.</p>
+      <p>Non diffondiamo i dati. Trasferimenti di dati fuori dall'Unione europea: <span class="todo">[DA INSERIRE]</span></p>
+
+      <h2 id="conservazione">6. Per quanto tempo</h2>
+      <ul>
+        <li>Richieste e messaggi: per il tempo necessario a gestire la richiesta, e poi per <span class="todo">[DA INSERIRE]</span>.</li>
+        <li>Dati legati a un contratto: per la durata del contratto e poi per i tempi previsti dalla legge.</li>
+        <li>Dati di navigazione: <span class="todo">[DA INSERIRE]</span>.</li>
+      </ul>
+
+      <h2 id="diritti">7. I tuoi diritti</h2>
+      <p>In qualsiasi momento puoi chiederci di:</p>
+      <ul>
+        <li>accedere ai tuoi dati e averne una copia;</li>
+        <li>correggerli o completarli;</li>
+        <li>cancellarli o limitarne il trattamento, nei casi previsti;</li>
+        <li>opporti al trattamento basato sul legittimo interesse;</li>
+        <li>riceverli in un formato leggibile, per portarli a un altro titolare;</li>
+        <li>revocare il consenso, se il trattamento si basa sul consenso.</li>
+      </ul>
+      <p>Per esercitare i tuoi diritti scrivi a <a href="mailto:info@idealogy.it">info@idealogy.it</a>. Se ritieni che il trattamento non rispetti il GDPR puoi fare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>).</p>
+
+      <h2 id="cookie">8. Cookie</h2>
+      <p>Questo sito non usa cookie. Trovi tutti i dettagli nella <a href="../cookie/">Cookie policy</a>.</p>
+
+      <p class="agg note">Ultimo aggiornamento: <span class="todo">[DA INSERIRE]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- Fascia finale -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band-in">
+    <p id="band-title">Hai domande sui tuoi dati?</p>
+    <a href="mailto:info@idealogy.it" class="btn btn-navy">Scrivi a info@idealogy.it</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Piede -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-logo">idealogy</p>
+      <address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address>
+    </div>
+    <nav aria-label="Servizi">
+      <p class="foot-h">Servizi</p>
+      <ul>
+        <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+        <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+        <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+        <li><a href="../intelligenza-artificiale/">Intelligenza artificiale</a></li>
+        <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+        <li><a href="../datacenter-cloud/">Datacenter e cloud</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contatti</p>
+      <p class="foot-p">Tel. <a href="tel:+390575403643" class="w">+39 0575 403643</a><br><a href="mailto:info@idealogy.it" class="w">info@idealogy.it</a><br>PEC idealogy@pec.it</p>
+      <p class="foot-p"><a href="../diventa-partner/" class="w">Diventa partner →</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Assistenza tecnica</p>
+      <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
+    <p class="foot-links"><a href="../privacy/">Privacy</a><a href="../cookie/">Cookie</a><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="../assets/sito.js"></script>
+</body>
+</html>

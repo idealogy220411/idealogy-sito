@@ -15,6 +15,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
+| `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
 | `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
@@ -71,6 +72,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]`: prezzi «da … €» delle tre velocità FTTH, prezzo FTTC e prezzi dei profili Basic, Professional e Premium. FTTO, GBE e il profilo «Su progetto» restano «su progetto».
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
+- Privacy e Cookie: sono **bozze da far controllare** al consulente privacy; nella privacy mancano DPO, trasferimenti fuori UE, tempi di conservazione e data (segnaposto rossi). La cookie policy dice che il sito non usa cookie: se si aggiungono statistiche, mappe o video di altri siti va aggiornata (e può servire il banner).
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
 - Pagina Datacenter e cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Web, domini ed email: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
