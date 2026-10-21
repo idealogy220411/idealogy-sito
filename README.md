@@ -45,6 +45,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 
 ## Prima di pubblicare il sito
 
+- Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]` (velocità di upload, velocità di FTTO e GBE, prezzi «da … € al mese + IVA», a chi è adatta ogni tecnologia, tecnologia del profilo Premium).
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
 - «Verifica gratis» apre https://www.idealogy.it/verifica-copertura/ con indirizzo e comune: quella pagina deve esistere.
