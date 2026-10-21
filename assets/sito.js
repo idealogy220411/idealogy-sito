@@ -1,11 +1,15 @@
 /* Sito Idealogy: comportamenti comuni a tutte le pagine (menù, menù a cassetto, modulo «Scrivi», invio dei moduli, Esc).
    Le icone sono <svg>: per nasconderle serve l'attributo hidden (la proprietà .hidden esiste solo sugli elementi HTML) */
 
-/* Menù Servizi: si apre col clic, si chiude uscendo col mouse */
-const btnServ=document.getElementById('btn-servizi'), menuServ=document.getElementById('menu-servizi');
-function servizi(apri){ menuServ.hidden=!apri; btnServ.setAttribute('aria-expanded',apri); }
-btnServ.addEventListener('click',()=>servizi(menuServ.hidden));
-document.getElementById('voce-servizi').addEventListener('mouseleave',()=>servizi(false));
+/* Menù a tendina (Servizi, Contatti): si aprono col clic, uno alla volta, e si chiudono uscendo col mouse */
+const tendine=[...document.querySelectorAll('.has-drop')].map(li=>{
+  const b=li.querySelector('button'); return {li,b,m:document.getElementById(b.getAttribute('aria-controls'))};
+});
+function tendina(v,apri){ v.m.hidden=!apri; v.b.setAttribute('aria-expanded',apri); }
+tendine.forEach(v=>{
+  v.b.addEventListener('click',()=>{ const apri=v.m.hidden; tendine.forEach(w=>tendina(w,false)); tendina(v,apri); });
+  v.li.addEventListener('mouseleave',()=>tendina(v,false));
+});
 
 /* Menù a cassetto (telefono e tablet) */
 const burger=document.getElementById('burger'), menuMob=document.getElementById('menu-mobile');
@@ -18,8 +22,10 @@ function mobile(apri){
 }
 burger.addEventListener('click',()=>mobile(menuMob.hidden));
 menuMob.querySelector('.mob-cta').addEventListener('click',()=>mobile(false));
-const btnServMob=document.getElementById('btn-servizi-mob'), subMob=document.getElementById('sub-servizi-mob');
-btnServMob.addEventListener('click',()=>{ subMob.hidden=!subMob.hidden; btnServMob.setAttribute('aria-expanded',!subMob.hidden); });
+menuMob.querySelectorAll('.mob-btn').forEach(b=>{
+  const sub=document.getElementById(b.getAttribute('aria-controls'));
+  b.addEventListener('click',()=>{ sub.hidden=!sub.hidden; b.setAttribute('aria-expanded',!sub.hidden); });
+});
 
 /* Modulo «Scrivi» a comparsa: c'è nelle pagine che lo hanno; in Contatti «Scrivi» porta al modulo della pagina */
 const modulo=document.getElementById('contatti'), apriCt=document.getElementById('apri-contatti');
@@ -74,6 +80,6 @@ document.querySelectorAll('form[data-precompila]').forEach(f=>{
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
   if(modulo&&!modulo.hidden) contatti(false);
-  else if(!menuServ.hidden){ servizi(false); btnServ.focus(); }
+  else if(tendine.some(v=>!v.m.hidden)){ const v=tendine.find(v=>!v.m.hidden); tendina(v,false); v.b.focus(); }
   else if(!menuMob.hidden){ mobile(false); burger.focus(); }
 });

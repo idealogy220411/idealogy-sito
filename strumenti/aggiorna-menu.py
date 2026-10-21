@@ -37,10 +37,12 @@ def adatta(html, cartella):
     # pagina Verifica copertura: evidenziato il pulsante giallo in alto
     html = html.replace(voce + ' class="cta hdr-cta"', voce + ' class="cta hdr-cta" aria-current="page"')
     html = html.replace(voce + ' class="mob-cta"', voce + ' class="mob-cta" aria-current="page"')
-    # pagine di «Servizi»: evidenziati «Servizi» e la voce nella tendina e nel cassetto
+    # pagine dentro una tendina (Servizi, Contatti): evidenziati il pulsante della tendina e la voce nella tendina e nel cassetto
     if voce + ' class="drop-a"' in html:
         html = html.replace(voce + ' class="drop-a"', voce + ' class="drop-a" aria-current="page"')
-        html = html.replace('class="nav-a" id="btn-servizi"', 'class="nav-a nav-on" id="btn-servizi"')
+        for tendina in re.findall(r'<li class="has-drop.*?</div>\n        </li>', html, re.S):
+            if voce in tendina:
+                html = html.replace(tendina, tendina.replace('class="nav-a" id="btn-', 'class="nav-a nav-on" id="btn-', 1))
         html = html.replace('<li><a ' + voce + '>', '<li><a ' + voce + ' aria-current="page">', 1)
     return html
 
