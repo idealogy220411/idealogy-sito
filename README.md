@@ -14,6 +14,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
+| `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
 | `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
 | `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
@@ -72,6 +73,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]`: prezzi «da … €» delle tre velocità FTTH, prezzo FTTC e prezzi dei profili Basic, Professional e Premium. FTTO, GBE e il profilo «Su progetto» restano «su progetto».
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
+- Pagine Soluzioni: testi da controllare; Wi-Fi per i clienti, videosorveglianza, citofonia, Wi-Fi nelle parti comuni e linea di backup non hanno ancora una pagina propria (i link portano a Contatti o alla fibra).
 - Privacy e Cookie: sono **bozze da far controllare** al consulente privacy; nella privacy mancano DPO, trasferimenti fuori UE, tempi di conservazione e data (segnaposto rossi). La cookie policy dice che il sito non usa cookie: se si aggiungono statistiche, mappe o video di altri siti va aggiornata (e può servire il banner).
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
 - Pagina Datacenter e cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
