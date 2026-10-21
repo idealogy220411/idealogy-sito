@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Prepara i file da caricare via FTP nella cartella `pacchetto/` e nel file `pacchetto.zip`.
+
+Uso, dalla cartella del sito:
+  python3 strumenti/prepara-ftp.py --prova   cartella di prova: i motori di ricerca non la indicizzano
+  python3 strumenti/prepara-ftp.py           sito vero, nella cartella principale
+
+Copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi
+superflui da HTML e CSS, aggiunge ai link di sito.css e sito.js un numero di versione
+(così il browser scarica subito i file nuovi) e scrive il file .htaccess.
+I file originali non vengono toccati.
+"""
+import hashlib
+import pathlib
+import re
+import shutil
+import sys
+import zipfile
+
+RADICE = pathlib.Path(__file__).resolve().parent.parent
+USCITA = RADICE / 'pacchetto'
+PROVA = '--prova' in sys.argv
+
+HTACCESS = """# Impostazioni del server (Apache). Ogni blocco si attiva solo se il modulo c'è.
+DirectoryIndex index.html
+
+# I file nascosti (es. .git) non si possono scaricare
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)\\.(?!well-known/) - [F]
+</IfModule>
+
+# Tipi di file
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddDefaultCharset utf-8
+  AddCharset utf-8 .css .js .svg
+</IfModule>
+
+# Compressione: pagine, stili e script viaggiano più leggeri
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/json
+</IfModule>
+
+# Cache: stili, script e font restano nel browser (il numero di versione nei link li aggiorna);
+# le pagine si ricontrollano sempre
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>
+
+# Sicurezza
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+__NOINDEX__</IfModule>
+"""
+NOINDEX = """  # Cartella di prova: i motori di ricerca non la mettono nei risultati
+  Header always set X-Robots-Tag "noindex, nofollow"
+"""
+
+
+def versione(percorso):
+    return hashlib.sha256(percorso.read_bytes()).hexdigest()[:8]
+
+
+def css_leggero(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,>])\s*', r'\1', css)
+    css = re.sub(r':\s+', ':', css)
+    # gli spazi prima di ":" restano: servono nei selettori (es. "a :hover" è diverso da "a:hover")
+    return css.replace(';}', '}').strip() + '\n'
+
+
+def html_leggero(html):
+    # commenti HTML via; i rientri all'inizio delle righe via (niente <pre> nel sito)
+    html = re.sub(r'<!--(?!\[).*?-->', '', html, flags=re.S)
+    parti = re.split(r'(<style>.*?</style>)', html, flags=re.S)
+    for i, p in enumerate(parti):
+        if p.startswith('<style>'):
+            parti[i] = '<style>' + css_leggero(p[7:-8]).strip() + '</style>'
+        else:
+            parti[i] = re.sub(r'\n[ \t]+', '\n', p)
+            parti[i] = re.sub(r'\n{2,}', '\n', parti[i])
+    return ''.join(parti)
+
+
+def main():
+    if USCITA.exists():
+        shutil.rmtree(USCITA)
+    (USCITA / 'assets').mkdir(parents=True)
+    shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'):
+        shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
+    (USCITA / 'assets' / 'sito.css').write_text(
+        css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
+    shutil.copy(RADICE / 'invia.php', USCITA / 'invia.php')
+
+    v_css, v_js = versione(USCITA / 'assets' / 'sito.css'), versione(USCITA / 'assets' / 'sito.js')
+    pagine = [RADICE / 'index.html'] + sorted(RADICE.glob('*/index.html'))
+    for pagina in pagine:
+        html = pagina.read_text(encoding='utf-8')
+        html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
+        html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
+        if PROVA:
+            html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
+        dest = USCITA / pagina.relative_to(RADICE)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html_leggero(html), encoding='utf-8')
+
+    # Nella cartella principale c'è già il .htaccess del sito attuale: non va sovrascritto, ma unito a mano
+    nome_ht = '.htaccess' if PROVA else 'htaccess-da-unire.txt'
+    (USCITA / nome_ht).write_text(HTACCESS.replace('__NOINDEX__', NOINDEX if PROVA else ''), encoding='utf-8')
+
+    zip_path = RADICE / 'pacchetto.zip'
+    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(USCITA.rglob('*')):
+            if f.is_file():
+                z.write(f, f.relative_to(USCITA))
+    prima = sum(f.stat().st_size for f in [RADICE / 'assets' / 'sito.css'] + pagine)
+    dopo = sum(f.stat().st_size for f in [USCITA / 'assets' / 'sito.css'] + [USCITA / p.relative_to(RADICE) for p in pagine])
+    print(f"{'Cartella di prova' if PROVA else 'Sito vero'}: {sum(1 for f in USCITA.rglob('*') if f.is_file())} file in pacchetto/ e pacchetto.zip")
+    print(f'HTML e CSS: {prima // 1024} KB → {dopo // 1024} KB')
+
+
+if __name__ == '__main__':
+    main()

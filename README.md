@@ -12,8 +12,11 @@ Sito pubblico di Idealogy (idealogy.it).
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
 | `assets/sito.js` | Comportamenti comuni: menù Servizi, menù a cassetto, modulo «Scrivi», invio dei moduli, tasto Esc |
+| `assets/fonts/` | Font Poppins (300–800) serviti dal sito, con la licenza `OFL.txt` |
+| `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
+| `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
 
 Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine con i percorsi giusti e la voce attiva evidenziata (per le pagine dei servizi: «Servizi» e la voce nella tendina). Le voci senza una pagina nel sito (gli altri Servizi, Chi siamo, Privacy, Cookie) portano ancora alle pagine di www.idealogy.it.
 
@@ -22,6 +25,18 @@ Una pagina nuova è una cartella con un `index.html` (si parte da una copia di `
 ## Provarlo in locale
 
 Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000. Così funzionano anche i link tra le pagine e `invia.php` (per l'invio vero serve un server di posta).
+
+## Caricare il sito via FTP
+
+1. Nella cartella del sito: `python3 strumenti/prepara-ftp.py --prova` (cartella di prova) oppure `python3 strumenti/prepara-ftp.py` (sito vero).
+2. Carica **tutto il contenuto** di `pacchetto/` (o del file `pacchetto.zip` scompattato) nella cartella scelta, per esempio `/nuovo/`, compreso il file nascosto `.htaccess`: in FileZilla attiva «Server → Forza la visualizzazione dei file nascosti».
+3. Apri la cartella dal browser e prova pagine, menù e invio dei moduli.
+
+Cosa fa lo strumento: copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi superflui da HTML e CSS, aggiunge a `sito.css` e `sito.js` un numero di versione (il browser scarica subito i file nuovi) e scrive il `.htaccess` (Apache) con compressione, cache e intestazioni di sicurezza. Con `--prova` le pagine hanno anche «noindex»: Google non mette la cartella di prova nei risultati.
+
+Senza `--prova` il file si chiama `htaccess-da-unire.txt`: la cartella principale di idealogy.it ha già un `.htaccess` del sito attuale, che non va sovrascritto; le righe vanno aggiunte a mano.
+
+Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sito non scarica niente da altri server: font e icone sono nel pacchetto.
 
 ## Invio dei moduli (`invia.php`)
 
@@ -35,8 +50,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 
 `index.html` è la home page, fatta dal design «Idealogy – Home Page»: https://claude.ai/code/artifact/ad13fb38-3a62-47dc-ac1d-52ceb8bf6f9b
 
-- Grafica del sito: blu notte, giallo, Poppins da 300 a 800 (da Google Fonts), animazioni.
-- Si apre direttamente nel browser, senza altri file.
+- Grafica del sito: blu notte, giallo, Poppins da 300 a 800 (in `assets/fonts/`, niente Google Fonts), animazioni.
 - Anteprima pubblicata (privata, con tutte le pagine): https://claude.ai/artifact/VgBBtikNTuH4RBEyNbHyTw. Lì i moduli non mandano niente.
 - Contiene: barra dei contatti, menù (con «Servizi» a tendina; sotto i 1.100 px menù a cassetto), tre scene che scorrono da sole ogni 8 secondi (fibra, centralino, IA), nastro dei servizi, numeri, servizi, per chi lavoriamo, profili, Idealogylogòs, verifica della copertura, chi siamo, piede.
 - Le scene si fermano con il pulsante pausa o tenendo il mouse sopra. Con «Riduci movimento» attivo nel sistema le animazioni si fermano e le scene non scorrono.
