@@ -9,6 +9,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `index.html` | Home page |
 | `contatti/index.html` | Pagina Contatti |
 | `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
+| `datacenter-cloud/index.html` | Servizio Datacenter e cloud: server virtuali, backup e disaster recovery, housing, il datacenter, per chi è, fibra, come si parte, domande frequenti |
 | `siti-web-domini-email/index.html` | Servizio Web, domini ed email: servizi, nel dettaglio, datacenter Idealogy, come lavoriamo, domande frequenti |
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
@@ -69,6 +70,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
 - Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
+- Pagina Datacenter e cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Web, domini ed email: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Intelligenza artificiale: testi, conversazione di esempio e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Centralino in cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (canone per interno, su preventivo).

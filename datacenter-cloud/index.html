@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datacenter e cloud – Idealogy</title>
+<meta name="description" content="Datacenter Idealogy in Italia: server virtuali (IaaS), backup e disaster recovery, housing e colocation. Alimentazione e rete ridondate, sicurezza fisica, monitoraggio 24/7, GDPR.">
+<link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/sito.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1130">
+<style>
+/* Pagina Datacenter e cloud: parti proprie (le parti comuni sono in assets/sito.css) */
+/* Testata: posizione delle schede sull'illustrazione */
+.d-dr{left:0;top:2%;width:196px}.d-bk{right:0;top:14%}
+
+/* Servizi ed esempi */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.sec-white .svc{background:var(--bg)}
+.svc h3{margin:20px 0 6px;font-size:21px;font-weight:700}
+.svc p{color:var(--ink-2);font-size:15px}
+.svc-k{margin-top:20px;font-size:13px;font-weight:700;letter-spacing:1.6px;color:var(--link)}
+.svc-k+h3{margin-top:6px}
+
+/* Il datacenter */
+.dc{background:var(--navy);color:#fff}
+.dc .h-sec{color:#fff}
+.dc .eyebrow{color:#9DB2FF}
+.dc .sec-sub{color:var(--on-dark)}
+.dc-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dc-list li{display:flex;gap:16px;align-items:flex-start;background:var(--navy-2);border:1px solid var(--navy-edge);border-radius:20px;padding:24px}
+.dc-list h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.dc-list p{color:var(--on-dark);font-size:15px}
+.dc-list .info-ico{width:44px}
+
+/* Con la fibra */
+.consiglio{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px}
+.consiglio-txt{display:flex;gap:20px;align-items:flex-start;max-width:760px}
+.consiglio-txt .svc-ico{flex:none}
+.consiglio h2{font-size:26px;line-height:1.2;font-weight:800;margin-bottom:6px}
+.consiglio p{color:var(--ink-2)}
+.consiglio-act{display:flex;flex-wrap:wrap;gap:12px}
+.btn-line,.btn-line:hover{border:1.5px solid var(--navy);color:var(--navy);font-weight:600}
+
+/* Come si parte */
+.passi{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.passi li{display:flex;flex-direction:column;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.passi h3{font-size:19px;font-weight:700}
+.passi p{color:var(--ink-2);font-size:15px}
+.passi .n{width:44px;height:44px;border-radius:50%;font-weight:800;display:flex;align-items:center;justify-content:center}
+.n-sun{background:var(--sun);color:var(--navy)}.n-blue{background:var(--blue);color:#fff}.n-navy{background:var(--navy);color:#fff}.n-ok{background:var(--ok);color:#fff}
+
+/* Domande frequenti */
+.checks{display:grid;gap:12px;margin-top:40px;max-width:880px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.acc summary{display:flex;align-items:center;gap:14px;padding:18px 22px;font-size:17px;font-weight:700;cursor:pointer;list-style:none;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--link);border-bottom:2.5px solid var(--link);transform:rotate(45deg);transition:transform .2s}
+.acc[open] summary::after{transform:rotate(-135deg)}
+.acc summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:20px}
+.acc>p{padding:0 22px 20px;color:var(--ink-2)}
+
+/* Misure dello schermo */
+@media (max-width: 1080px){.passi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 900px){.svc-grid,.dc-list{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 560px){.passi{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 640px){.acc summary{padding:16px 18px;font-size:16px}.consiglio{padding:24px}}
+</style>
+</head>
+<body>
+<a href="#contenuto" class="skip">Salta al contenuto</a>
+
+<!-- Barra dei contatti -->
+<div class="topbar">
+  <div class="tb-wrap">
+    <p class="tb-tag">Fibra, telefonia e cloud per le aziende · <strong>Arezzo</strong>, clienti in tutta Italia</p>
+    <div class="tb-act">
+      <a href="tel:+390575403643" class="tb-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="sr">Telefono: </span>0575 403643</a>
+      <a href="../contatti/#modulo" class="tb-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>SCRIVI</a>
+    </div>
+  </div>
+</div>
+
+<!-- Intestazione -->
+<header class="hdr">
+  <div class="hdr-wrap">
+    <a href="../" class="logo" aria-label="Idealogy, torna alla home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><g fill="#F2C94C"><circle cx="17" cy="4" r="2.6"/><circle cx="11" cy="10" r="2.6"/><circle cx="17" cy="10" r="2.6"/><circle cx="23" cy="10" r="2.6"/><circle cx="5" cy="17" r="2.6"/><circle cx="11" cy="17" r="2.6"/><circle cx="23" cy="17" r="2.6"/><circle cx="29" cy="17" r="2.6"/><circle cx="11" cy="24" r="2.6"/><circle cx="17" cy="24" r="2.6"/><circle cx="23" cy="24" r="2.6"/><circle cx="17" cy="30" r="2.6"/></g><rect x="15.6" y="14" width="2.8" height="7" rx="1.4" fill="#FFFFFF"/></svg>
+      <span class="logo-n"><span class="logo-t">idealogy</span><span class="logo-s">COMMUNICATIONS AND CLOUD COMPUTING</span></span>
+    </a>
+    <nav class="nav-desk" aria-label="Menu principale">
+      <ul>
+        <li><a href="../" class="nav-a">Home</a></li>
+        <li class="has-drop" id="voce-servizi">
+          <button type="button" class="nav-a nav-on" id="btn-servizi" aria-expanded="false" aria-controls="menu-servizi">Servizi<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="drop" id="menu-servizi" hidden>
+            <ul>
+              <li><a href="../connettivita-fibra/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Connettività in fibra</strong><span class="sub">FTTH, FTTC, FTTO e GBE</span></span></a></li>
+              <li><a href="../telefonia-voip/" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><strong>Telefonia VoIP</strong><span class="sub">Chiamate HD, numero conservato</span></span></a></li>
+              <li><a href="../centralino-cloud/" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span><span><strong>Centralino in cloud</strong><span class="sub">Idealogy PBX, app e IVR</span></span></a></li>
+              <li><a href="../intelligenza-artificiale/" class="drop-a"><span class="ico bg-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>Intelligenza artificiale</strong><span class="sub">Idealogylogòs, voicebot e chatbot</span></span></a></li>
+              <li><a href="../siti-web-domini-email/" class="drop-a"><span class="ico bg-sun"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><strong>Web, domini ed email</strong><span class="sub">Siti, e-commerce, caselle</span></span></a></li>
+              <li><a href="../datacenter-cloud/" class="drop-a" aria-current="page"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span><span><strong>Datacenter e cloud</strong><span class="sub">Server virtuali, backup, housing</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="https://www.idealogy.it/chi-siamo/" class="nav-a">Chi siamo</a></li>
+        <li><a href="../assistenza/" class="nav-a">Assistenza</a></li>
+        <li><a href="../contatti/" class="nav-a">Contatti</a></li>
+      </ul>
+    </nav>
+    <a href="../verifica-copertura/" class="cta hdr-cta">Verifica copertura</a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu-mobile" aria-label="Apri il menu">
+      <svg class="ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ico-chiudi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <!-- Menù per il telefono -->
+  <nav class="mob-panel" id="menu-mobile" aria-label="Menu principale" hidden>
+    <ul>
+      <li><a href="../" class="mob-a">Home</a></li>
+      <li>
+        <button type="button" class="mob-btn" id="btn-servizi-mob" aria-expanded="false" aria-controls="sub-servizi-mob">Servizi<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <ul class="mob-sub" id="sub-servizi-mob" hidden>
+          <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+          <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+          <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+          <li><a href="../intelligenza-artificiale/">Intelligenza artificiale</a></li>
+          <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+          <li><a href="../datacenter-cloud/" aria-current="page">Datacenter e cloud</a></li>
+        </ul>
+      </li>
+      <li><a href="https://www.idealogy.it/chi-siamo/" class="mob-a">Chi siamo</a></li>
+      <li><a href="../assistenza/" class="mob-a">Assistenza</a></li>
+      <li><a href="../contatti/" class="mob-a">Contatti</a></li>
+    </ul>
+    <a href="../verifica-copertura/" class="mob-cta">Verifica copertura</a>
+  </nav>
+</header>
+
+<main id="contenuto">
+
+<!-- Testata -->
+<section class="pg-hero" aria-labelledby="pg-title">
+  <div class="pg-hero-in pg-split">
+    <div class="pg-txt">
+      <p class="kicker in"><span class="pulse live" aria-hidden="true"></span>DATACENTER E CLOUD</p>
+      <h1 id="pg-title" class="in d1">I tuoi server, al sicuro in Italia.</h1>
+      <p class="pg-lead in d2">Server virtuali, backup con ripartenza in caso di guasto e housing per i tuoi server, nel datacenter Idealogy: alimentazione e rete ridondate, sicurezza fisica e monitoraggio 24/7.</p>
+      <div class="pg-act in d3">
+        <a href="../contatti/#modulo" class="cta btn btn-sun">Chiedi un preventivo</a>
+        <a href="tel:+390575403643" class="btn btn-ghost">0575 403643</a>
+      </div>
+    </div>
+    <div class="pg-art in pop">
+      <svg viewBox="0 0 560 440" width="100%" height="100%" role="img" aria-label="Il datacenter Idealogy: armadi di server collegati al cloud, con alimentazione di riserva e protezione dei dati">
+        <circle cx="280" cy="220" r="190" fill="none" stroke="#1E2858" stroke-width="2"/>
+        <g class="spin-pg"><circle cx="280" cy="30" r="6" fill="#F2C94C"/><circle cx="470" cy="220" r="5" fill="#3D6BF5"/><circle cx="90" cy="220" r="4" fill="#FFFFFF"/></g>
+        <g stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".6"><path d="M200 190 L250 140"/><path d="M320 190 L310 140"/></g>
+        <g stroke="#FFE9A3" stroke-width="5" stroke-linecap="round" fill="none"><path class="pkt" d="M200 190 L250 140"/><path class="pkt k2" d="M320 190 L310 140"/></g>
+        <g class="breathe"><path d="M352 142a30 30 0 0 0-12-58 46 46 0 0 0-88 9 28 28 0 0 0 4 49z" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"/>
+          <text x="294" y="126" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">CLOUD</text></g>
+        <rect x="160" y="190" width="80" height="166" rx="8" fill="#1A2350" stroke="#3A4680" stroke-width="2"/><rect x="168" y="200" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="180" cy="211" r="3.5" fill="#22A559"/><rect x="190" y="209" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="168" y="230" width="64" height="22" rx="4" fill="#2A3B8C"/><circle cx="180" cy="241" r="3.5" fill="#22A559"/><rect x="190" y="239" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="168" y="260" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="180" cy="271" r="3.5" fill="#F2C94C"/><rect x="190" y="269" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="168" y="290" width="64" height="22" rx="4" fill="#2A3B8C"/><circle cx="180" cy="301" r="3.5" fill="#22A559"/><rect x="190" y="299" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="168" y="320" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="180" cy="331" r="3.5" fill="#22A559"/><rect x="190" y="329" width="34" height="4" rx="2" fill="#5B7BF0"/>
+        <rect x="280" y="190" width="80" height="166" rx="8" fill="#1A2350" stroke="#3A4680" stroke-width="2"/><rect x="288" y="200" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="300" cy="211" r="3.5" fill="#22A559"/><rect x="310" y="209" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="288" y="230" width="64" height="22" rx="4" fill="#2A3B8C"/><circle cx="300" cy="241" r="3.5" fill="#22A559"/><rect x="310" y="239" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="288" y="260" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="300" cy="271" r="3.5" fill="#F2C94C"/><rect x="310" y="269" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="288" y="290" width="64" height="22" rx="4" fill="#2A3B8C"/><circle cx="300" cy="301" r="3.5" fill="#22A559"/><rect x="310" y="299" width="34" height="4" rx="2" fill="#5B7BF0"/><rect x="288" y="320" width="64" height="22" rx="4" fill="#2A3B8C"/><circle class="beacon" cx="300" cy="331" r="3.5" fill="#22A559"/><rect x="310" y="329" width="34" height="4" rx="2" fill="#5B7BF0"/>
+        <text x="260" y="380" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Datacenter Idealogy</text>
+        <g><circle cx="96" cy="300" r="24" fill="#F2C94C"/><path d="M99 286l-11 16h9l-3 12 11-16h-9z" fill="#0B1130"/></g>
+        <text x="96" y="342" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Energia</text>
+        <g><path d="M464 278l26 10v19c0 15-11 27-26 30-15-3-26-15-26-30v-19z" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"/><rect x="455" y="300" width="18" height="14" rx="3" fill="#F2C94C"/><path d="M459 300v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#F2C94C" stroke-width="2.5"/></g>
+        <text x="464" y="356" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Dati in Italia</text>
+        <path d="M120 300 H160" stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6"/><path class="pkt k3" d="M120 300 H160" stroke="#FFE9A3" stroke-width="5" stroke-linecap="round"/>
+        <path d="M360 300 H438" stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6"/><path class="pkt k4" d="M360 300 H438" stroke="#C9D6FF" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="pg-card d-dr bob" aria-hidden="true">
+        <p class="card-k">DISASTER RECOVERY</p>
+        <p class="card-q">Server ripartito in cloud dopo un guasto</p>
+        <span class="prog"><i></i></span>
+      </div>
+      <div class="float d-bk bob b-late" aria-hidden="true">
+        <span class="float-ico bg-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <span class="float-txt"><strong>Backup completato</strong><span class="ok-txt"><span class="pulse-g live-g"></span>server in cloud</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Servizi -->
+<section class="sec" aria-labelledby="svc-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>I SERVIZI</p>
+  <h2 class="h-sec" id="svc-title">Il server giusto, senza pensieri.</h2>
+  <div class="svc-grid">
+    <article class="svc">
+      <span class="svc-ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M18 10a5 5 0 0 0-9.7-1.5A4 4 0 1 0 7 18h11a4 4 0 0 0 0-8z"/></svg></span>
+      <h3>Server virtuali (IaaS)</h3>
+      <p>Server virtuali dedicati alla tua azienda nel nostro datacenter, per gestionale, file e applicazioni. Niente hardware da comprare.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg></span>
+      <h3>Backup e disaster recovery</h3>
+      <p>Copie di sicurezza dei server in cloud e, se un server si guasta, la ripartenza in cloud per tornare operativi.</p>
+    </article>
+    <article class="svc">
+      <span class="svc-ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h8"/></svg></span>
+      <h3>Housing e colocation</h3>
+      <p>Il tuo server ospitato nel nostro datacenter, con alimentazione, rete, sicurezza e controllo di un vero datacenter.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Il datacenter -->
+<section class="dc" aria-labelledby="dc-title">
+  <div class="sec">
+    <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>IL DATACENTER IDEALOGY</p>
+    <h2 class="h-sec" id="dc-title">Costruito per non fermarsi.</h2>
+    <p class="sec-sub">Il datacenter Idealogy è in Italia.</p>
+    <ul class="dc-list">
+      <li><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0B1130" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Alimentazione e rete ridondate</h3><p>Gruppi di continuità, generatori e più collegamenti in fibra: se un elemento si ferma, ne subentra un altro.</p></div></li>
+      <li><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><div><h3>Sicurezza fisica</h3><p>Accessi controllati, videosorveglianza e antincendio.</p></div></li>
+      <li><span class="info-ico bg-sun"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><h3>Monitoraggio 24/7</h3><p>Server e servizi controllati in modo continuo, giorno e notte.</p></div></li>
+      <li><span class="info-ico bg-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h3>Dati in Italia e GDPR</h3><p>I tuoi dati restano in Italia, nel rispetto del GDPR.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Per chi è -->
+<section class="sec" aria-labelledby="usi-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>PER CHI È</p>
+  <h2 class="h-sec" id="usi-title">Quando conviene il cloud.</h2>
+  <div class="svc-grid">
+    <article class="svc">
+      <p class="svc-k">AZIENDE CON GESTIONALE</p>
+      <h3>Il gestionale sempre acceso</h3>
+      <p>Il gestionale gira su un server virtuale nel datacenter: lo usano tutte le sedi e chi lavora fuori ufficio.</p>
+    </article>
+    <article class="svc">
+      <p class="svc-k">STUDI CON ARCHIVI</p>
+      <h3>Archivi al sicuro</h3>
+      <p>Documenti e archivi dello studio protetti da copie di sicurezza, nel rispetto del GDPR.</p>
+    </article>
+    <article class="svc">
+      <p class="svc-k">SERVER IN UFFICIO</p>
+      <h3>Via il server dallo sgabuzzino</h3>
+      <p>Il server lascia l'ufficio: in un server virtuale o in housing nel nostro datacenter, con energia e rete di riserva.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Con la fibra -->
+<section class="sec-white" aria-label="Server in cloud e fibra">
+  <div class="sec">
+    <div class="consiglio">
+      <div class="consiglio-txt">
+        <span class="svc-ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span>
+        <div><h2>Server in cloud e fibra, dallo stesso operatore.</h2><p>Con la fibra Idealogy l'ufficio raggiunge i server nel datacenter con un solo referente per la linea e per il cloud.</p></div>
+      </div>
+      <div class="consiglio-act">
+        <a href="../connettivita-fibra/" class="btn btn-navy">Scopri la fibra →</a>
+        <a href="../verifica-copertura/" class="btn btn-line">Verifica la copertura</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Come si parte -->
+<section class="sec" aria-labelledby="passi-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>COME SI PARTE</p>
+  <h2 class="h-sec" id="passi-title">Dal server in ufficio al cloud.</h2>
+  <ol class="passi">
+    <li><span class="n n-sun">1</span><div><h3>Analisi</h3><p>Guardiamo insieme server, programmi e dati che usi oggi.</p></div></li>
+    <li><span class="n n-blue">2</span><div><h3>Proposta</h3><p>Server virtuali, backup o housing: cosa serve e quanto costa, nel preventivo.</p></div></li>
+    <li><span class="n n-navy">3</span><div><h3>Migrazione</h3><p>Spostiamo noi server e dati nel datacenter, organizzando il passaggio con te.</p></div></li>
+    <li><span class="n n-ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><h3>Assistenza</h3><p>Monitoraggio 24/7 e un solo referente per qualsiasi necessità.</p></div></li>
+  </ol>
+</section>
+
+<!-- Domande frequenti -->
+<section class="sec-white" aria-labelledby="faq-title">
+  <div class="sec">
+    <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>DOMANDE FREQUENTI</p>
+    <h2 class="h-sec" id="faq-title">Le domande sul datacenter.</h2>
+    <div class="checks">
+      <details class="acc">
+        <summary>Dove sono i miei dati?</summary>
+        <p>Nel datacenter Idealogy, in Italia, nel rispetto del GDPR.</p>
+      </details>
+      <details class="acc">
+        <summary>Posso spostare il server che ho in ufficio?</summary>
+        <p>Sì: lo trasformiamo in un server virtuale nel nostro datacenter oppure ospitiamo il tuo server in housing.</p>
+      </details>
+      <details class="acc">
+        <summary>Cosa succede se un server si guasta?</summary>
+        <p>Con il disaster recovery il server riparte in cloud partendo dalle copie di sicurezza, così torni operativo.</p>
+      </details>
+      <details class="acc">
+        <summary>Chi controlla i server?</summary>
+        <p>Noi: server e servizi sono monitorati 24/7 e hai un solo referente per qualsiasi necessità.</p>
+      </details>
+      <details class="acc">
+        <summary>Quanto costa?</summary>
+        <p>Dipende da quanti server, quanto spazio e quali servizi ti servono: il prezzo lo trovi nel preventivo.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Fascia finale -->
+<section class="band" aria-labelledby="band-title">
+  <div class="band-in">
+    <p id="band-title">Vuoi portare i tuoi server nel cloud?</p>
+    <a href="../contatti/#modulo" class="btn btn-navy">Scrivici →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- Piede -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-logo">idealogy</p>
+      <address>Idealogy S.r.l.<br>Via XXV Aprile 12<br>52100 Arezzo · Italia</address>
+    </div>
+    <nav aria-label="Servizi">
+      <p class="foot-h">Servizi</p>
+      <ul>
+        <li><a href="../connettivita-fibra/">Connettività in fibra</a></li>
+        <li><a href="../telefonia-voip/">Telefonia VoIP</a></li>
+        <li><a href="../centralino-cloud/">Centralino in cloud</a></li>
+        <li><a href="../intelligenza-artificiale/">Intelligenza artificiale</a></li>
+        <li><a href="../siti-web-domini-email/">Web, domini ed email</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Contatti</p>
+      <p class="foot-p">Tel. <a href="tel:+390575403643" class="w">+39 0575 403643</a><br><a href="mailto:info@idealogy.it" class="w">info@idealogy.it</a><br>PEC idealogy@pec.it</p>
+    </div>
+    <div>
+      <p class="foot-h">Assistenza tecnica</p>
+      <p class="foot-p"><a href="mailto:assistenza@idealogy.it" class="w">assistenza@idealogy.it</a><br>Lun–Ven 9:00–12:30 · 15:00–18:00</p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <p>© 2026 Idealogy S.r.l. · P.IVA 02074470515 · Codice univoco KRRH6B9</p>
+    <p class="foot-links"><a href="https://www.idealogy.it/privacy-policy/">Privacy</a><a href="https://www.idealogy.it/cookie-policy/">Cookie</a><a href="https://www.linkedin.com/company/idealogysrl">LinkedIn</a><a href="https://www.facebook.com/idealogyxdsl">Facebook</a></p>
+  </div>
+</footer>
+
+<script src="../assets/sito.js"></script>
+</body>
+</html>
