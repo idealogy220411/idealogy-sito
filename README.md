@@ -8,13 +8,14 @@ Sito pubblico di Idealogy (idealogy.it).
 |---|---|
 | `index.html` | Home page |
 | `contatti/index.html` | Pagina Contatti |
+| `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTO, GBE, FTTC/VDSL), sempre inclusi, profili, come si parte |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
 | `assets/sito.js` | Comportamenti comuni: menù Servizi, menù a cassetto, modulo «Scrivi», invio dei moduli, tasto Esc |
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 
-Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine con i percorsi giusti e la voce attiva evidenziata. Le voci senza una pagina nel sito (Servizi, Chi siamo, Privacy, Cookie) portano ancora alle pagine di www.idealogy.it.
+Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine con i percorsi giusti e la voce attiva evidenziata (per le pagine dei servizi: «Servizi» e la voce nella tendina). Le voci senza una pagina nel sito (gli altri Servizi, Chi siamo, Privacy, Cookie) portano ancora alle pagine di www.idealogy.it.
 
 Una pagina nuova è una cartella con un `index.html` (si parte da una copia di `contatti/index.html`); dopo averla creata e aggiunta al menù della home, si lancia lo strumento.
 
@@ -36,7 +37,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 
 - Grafica del sito: blu notte, giallo, Poppins da 300 a 800 (da Google Fonts), animazioni.
 - Si apre direttamente nel browser, senza altri file.
-- Anteprima pubblicata (privata, con home, Contatti e Assistenza): https://claude.ai/artifact/VgBBtikNTuH4RBEyNbHyTw. Lì i moduli non mandano niente.
+- Anteprima pubblicata (privata, con tutte le pagine): https://claude.ai/artifact/VgBBtikNTuH4RBEyNbHyTw. Lì i moduli non mandano niente.
 - Contiene: barra dei contatti, menù (con «Servizi» a tendina; sotto i 1.100 px menù a cassetto), tre scene che scorrono da sole ogni 8 secondi (fibra, centralino, IA), nastro dei servizi, numeri, servizi, per chi lavoriamo, profili, Idealogylogòs, verifica della copertura, chi siamo, piede.
 - Le scene si fermano con il pulsante pausa o tenendo il mouse sopra. Con «Riduci movimento» attivo nel sistema le animazioni si fermano e le scene non scorrono.
 - Esc chiude il modulo «Scrivi» e i menù aperti.

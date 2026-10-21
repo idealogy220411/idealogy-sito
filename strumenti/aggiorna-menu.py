@@ -34,6 +34,11 @@ def adatta(html, cartella):
     voce = 'href="../{}/"'.format(cartella)
     html = html.replace(voce + ' class="nav-a"', voce + ' class="nav-a nav-on" aria-current="page"')
     html = html.replace(voce + ' class="mob-a"', voce + ' class="mob-a" aria-current="page"')
+    # pagine di «Servizi»: evidenziati «Servizi» e la voce nella tendina e nel cassetto
+    if voce + ' class="drop-a"' in html:
+        html = html.replace(voce + ' class="drop-a"', voce + ' class="drop-a" aria-current="page"')
+        html = html.replace('class="nav-a" id="btn-servizi"', 'class="nav-a nav-on" id="btn-servizi"')
+        html = html.replace('<li><a ' + voce + '>', '<li><a ' + voce + ' aria-current="page">', 1)
     return html
 
 
