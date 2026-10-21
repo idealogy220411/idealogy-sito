@@ -1,6 +1,6 @@
 <?php
 /*
- * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza e Verifica copertura).
+ * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura e Diventa partner).
  * Riceve il modulo in POST e manda un'e-mail con mail() del server.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Funziona con PHP 7.4 e 8.x. Non salva niente: i dati vanno solo nell'e-mail.
@@ -20,6 +20,7 @@ const ARGOMENTI = [
     'Centralino Idealogy PBX',
     'Demo Idealogylogòs (IA)',
     'Assistenza tecnica',
+    'Diventa partner',
     'Altro',
 ];
 // Campi in più del modulo Assistenza: si accettano solo questi valori.
@@ -36,6 +37,8 @@ const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
 // Campi in più del modulo Verifica copertura.
 const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so'];
 const LINEE = ['Nessuna linea', 'ADSL', 'Fibra FTTC', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
+// Campi in più del modulo Diventa partner.
+const TIPI_PARTNER = ['Installatore o elettricista', 'System integrator o informatico', 'Agente o segnalatore', 'Operatore (wholesale)', 'Altro'];
 
 function vuole_json(): bool
 {
@@ -103,7 +106,11 @@ $operatore = riga('operatore', 60);
 $interessi = is_array($_POST['servizi'] ?? null)
     ? array_values(array_intersect(SERVIZI, array_map('strval', $_POST['servizi'])))
     : [];
+$piva = riga('piva', 11);
+$zona = riga('zona', 80);
+$tipoPartner = riga('tipo_partner', 40);
 $verifica = $pagina === 'verifica';
+$partner = $pagina === 'partner';
 $messaggio = trim(str_replace("\r\n", "\n", (string)($_POST['messaggio'] ?? '')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
@@ -125,7 +132,11 @@ if ($verifica) {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         rispondi(422, "Controlla l'indirizzo email.");
     }
-    if ($messaggio === '') {
+    // Diventa partner: serve l'azienda, il messaggio è facoltativo.
+    if ($partner && $azienda === '') {
+        rispondi(422, "Scrivi il nome dell'azienda.");
+    }
+    if (!$partner && $messaggio === '') {
         rispondi(422, 'Scrivi il messaggio.');
     }
 }
@@ -140,8 +151,10 @@ $postazioni = in_array($postazioni, POSTAZIONI, true) ? $postazioni : '';
 $linea = in_array($linea, LINEE, true) ? $linea : '';
 $cap = preg_match('/^[0-9]{5}$/', $cap) ? $cap : '';
 $provincia = preg_match('/^[A-Z]{2}$/', $provincia) ? $provincia : '';
+$piva = preg_match('/^[0-9]{11}$/', $piva) ? $piva : '';
+$tipoPartner = in_array($tipoPartner, TIPI_PARTNER, true) ? $tipoPartner : '';
 $urgenza = in_array($urgenza, URGENZE, true) ? $urgenza : '';
-$assistenza = !$verifica && $argomento === 'Assistenza tecnica';
+$assistenza = !$verifica && !$partner && $argomento === 'Assistenza tecnica';
 
 date_default_timezone_set('Europe/Rome');
 $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
@@ -159,9 +172,14 @@ $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
             . 'Linea attuale: ' . ($linea !== '' ? $linea : '-') . ($operatore !== '' ? " con $operatore" : '') . "\n"
             . 'Servizi di interesse: ' . ($interessi ? implode(', ', $interessi) : '-') . "\n\n"
         : '')
+    . ($partner
+        ? "\nTipo di partner: " . ($tipoPartner !== '' ? $tipoPartner : '-') . "\n"
+            . 'Partita IVA: ' . ($piva !== '' ? $piva : '-') . "\n"
+            . 'Zona: ' . ($zona !== '' ? $zona : '-') . "\n\n"
+        : '')
     . 'Pagina: ' . ($pagina !== '' ? $pagina : '-') . "\n"
     . 'Data: ' . date('d/m/Y H:i') . "\n\n"
-    . ($verifica ? 'Note:' : 'Messaggio:') . "\n" . ($messaggio !== '' ? $messaggio : '-') . "\n\n"
+    . ($verifica ? 'Note:' : ($partner ? 'Attività:' : 'Messaggio:')) . "\n" . ($messaggio !== '' ? $messaggio : '-') . "\n\n"
     . "Consenso all'informativa privacy: sì\n";
 
 $intestazioni = implode("\r\n", array_merge(
@@ -173,9 +191,11 @@ $intestazioni = implode("\r\n", array_merge(
 
 $oggetto = $verifica
     ? intestazione("Verifica copertura: $comune – $nome")
+    : ($partner
+    ? intestazione("Partner: $azienda – $nome")
     : ($assistenza
     ? intestazione('Assistenza: ' . ($urgenza !== '' ? "$urgenza – " : '') . ($servizio !== '' ? "$servizio – " : '') . $nome)
-    : intestazione("Sito: $argomento – $nome"));
+    : intestazione("Sito: $argomento – $nome")));
 if (!mail($assistenza ? DESTINATARIO_ASSISTENZA : DESTINATARIO, $oggetto, $corpo, $intestazioni, PARAMETRI_MAIL)) {
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }

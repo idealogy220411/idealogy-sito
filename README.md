@@ -14,6 +14,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `intelligenza-artificiale/index.html` | Servizio Intelligenza artificiale (Idealogylogòs): funzioni, conversazione di esempio, per chi è, funziona con il centralino, come si parte, domande frequenti |
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
+| `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
 | `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
@@ -50,6 +51,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - In cima al file: `DESTINATARIO`, `DESTINATARIO_ASSISTENZA`, `MITTENTE` (deve essere un indirizzo del dominio, oggi `sito@idealogy.it`: **da creare o cambiare**) e `PARAMETRI_MAIL` (se l'hosting dà errore con `-f`, metti `''`).
 - Controlli: nome, e-mail valida, messaggio e consenso privacy obbligatori; lunghezze massime; niente a capo nei campi su una riga; un campo nascosto ferma i programmi di spam.
 - Verifica copertura (`pagina=verifica`): obbligatori nome, indirizzo, comune e almeno uno tra email e telefono; il messaggio è facoltativo. L'e-mail a info@ contiene anche CAP, provincia, persone che usano la rete, linea e operatore attuali e servizi di interesse.
+- Diventa partner (`pagina=partner`): obbligatori nome, azienda, email e consenso; partita IVA, zona, tipo di partner e attività facoltativi. L'e-mail va a info@ con oggetto «Partner: azienda – nome».
 - Non salva niente sul server: i dati vanno solo nell'e-mail.
 - Dalla home, «Richiedi una demo» apre Contatti con l'argomento già scelto (`?demo=pbx` o `?demo=logos`).
 
