@@ -9,6 +9,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `index.html` | Home page |
 | `contatti/index.html` | Pagina Contatti |
 | `connettivita-fibra/index.html` | Servizio Connettività in fibra: tecnologie (FTTH, FTTC, FTTO, GBE) con tabella di confronto, sempre inclusi, profili, come si parte |
+| `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
 | `assets/sito.js` | Comportamenti comuni: menù Servizi, menù a cassetto, modulo «Scrivi», invio dei moduli, tasto Esc |
@@ -43,6 +44,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - I moduli («Scrivi» della home, Contatti, Assistenza) mandano un'e-mail con `mail()` di PHP (PHP 7.4 o 8.x): le richieste con argomento «Assistenza tecnica» vanno ad **assistenza@idealogy.it** (con servizio e gravità nell'oggetto), tutte le altre a **info@idealogy.it**.
 - In cima al file: `DESTINATARIO`, `DESTINATARIO_ASSISTENZA`, `MITTENTE` (deve essere un indirizzo del dominio, oggi `sito@idealogy.it`: **da creare o cambiare**) e `PARAMETRI_MAIL` (se l'hosting dà errore con `-f`, metti `''`).
 - Controlli: nome, e-mail valida, messaggio e consenso privacy obbligatori; lunghezze massime; niente a capo nei campi su una riga; un campo nascosto ferma i programmi di spam.
+- Verifica copertura (`pagina=verifica`): obbligatori nome, indirizzo, comune e almeno uno tra email e telefono; il messaggio è facoltativo. L'e-mail a info@ contiene anche CAP, provincia, persone che usano la rete, linea e operatore attuali e servizi di interesse.
 - Non salva niente sul server: i dati vanno solo nell'e-mail.
 - Dalla home, «Richiedi una demo» apre Contatti con l'argomento già scelto (`?demo=pbx` o `?demo=logos`).
 
@@ -62,5 +64,5 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]`: prezzi «da … €» delle tre velocità FTTH, prezzo FTTC e prezzi dei profili Basic, Professional e Premium. FTTO, GBE e il profilo «Su progetto» restano «su progetto».
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.
-- «Verifica gratis» apre https://www.idealogy.it/verifica-copertura/ con indirizzo e comune: quella pagina deve esistere.
+- Pagina Verifica copertura: le domande frequenti sono una **bozza da controllare**.
 - Link, numeri e dati aziendali (1000+ clienti, profili, contatti, P.IVA) sono quelli del design: da ricontrollare.

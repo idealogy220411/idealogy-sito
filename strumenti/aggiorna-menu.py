@@ -34,6 +34,9 @@ def adatta(html, cartella):
     voce = 'href="../{}/"'.format(cartella)
     html = html.replace(voce + ' class="nav-a"', voce + ' class="nav-a nav-on" aria-current="page"')
     html = html.replace(voce + ' class="mob-a"', voce + ' class="mob-a" aria-current="page"')
+    # pagina Verifica copertura: evidenziato il pulsante giallo in alto
+    html = html.replace(voce + ' class="cta hdr-cta"', voce + ' class="cta hdr-cta" aria-current="page"')
+    html = html.replace(voce + ' class="mob-cta"', voce + ' class="mob-cta" aria-current="page"')
     # pagine di «Servizi»: evidenziati «Servizi» e la voce nella tendina e nel cassetto
     if voce + ' class="drop-a"' in html:
         html = html.replace(voce + ' class="drop-a"', voce + ' class="drop-a" aria-current="page"')
@@ -47,6 +50,8 @@ def main():
     parti = [casa[slice(*blocco(casa, *b))] for b in (TESTATA, PIEDE)]
     for pagina in sorted(RADICE.glob('*/index.html')):
         cartella = pagina.parent.name
+        if cartella == 'pacchetto':  # copia per l'FTP, si rifà con prepara-ftp.py
+            continue
         testo = pagina.read_text(encoding='utf-8')
         nuovo = testo
         for (inizio, fine), parte in zip((TESTATA, PIEDE), parti):

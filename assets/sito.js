@@ -40,6 +40,11 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
   const box=f.closest('[data-modulo]'), err=f.querySelector('.form-err'), btn=f.querySelector('[type="submit"]');
   f.addEventListener('submit',async e=>{
     e.preventDefault(); err.hidden=true;
+    /* Campi in cui basta compilarne uno (es. email o telefono) */
+    const uno=f.querySelector('[data-almeno-uno]');
+    if(uno&&![...uno.querySelectorAll('input')].some(i=>i.value.trim())){
+      err.textContent='Scrivi almeno uno tra email e telefono.'; err.hidden=false; uno.querySelector('input').focus(); return;
+    }
     const testo=btn.textContent; btn.disabled=true; btn.textContent='Invio in corso…';
     try{
       if(f.getAttribute('action')){
@@ -59,6 +64,11 @@ document.querySelectorAll('form[data-invio]').forEach(f=>{
 document.querySelectorAll('[data-di-nuovo]').forEach(b=>b.addEventListener('click',()=>{
   const box=b.closest('[data-modulo]'); mostraModulo(box); box.querySelector('input:not([type="hidden"])').focus();
 }));
+
+/* Moduli che si riempiono con i dati del link (es. indirizzo e comune scritti nella home) */
+document.querySelectorAll('form[data-precompila]').forEach(f=>{
+  new URLSearchParams(location.search).forEach((v,k)=>{ const c=f.elements[k]; if(c&&c.type!=='hidden'&&c.type!=='checkbox') c.value=v.slice(0,200); });
+});
 
 /* Esc chiude il modulo «Scrivi», poi i menù aperti */
 document.addEventListener('keydown',e=>{

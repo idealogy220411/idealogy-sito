@@ -1,6 +1,6 @@
 <?php
 /*
- * Invio dei moduli del sito («Scrivi» della home, pagine Contatti e Assistenza).
+ * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza e Verifica copertura).
  * Riceve il modulo in POST e manda un'e-mail con mail() del server.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Funziona con PHP 7.4 e 8.x. Non salva niente: i dati vanno solo nell'e-mail.
@@ -33,6 +33,9 @@ const SERVIZI = [
     'Non so',
 ];
 const URGENZE = ['Non funziona niente', 'Funziona male', 'È una domanda'];
+// Campi in più del modulo Verifica copertura.
+const POSTAZIONI = ['Fino a 5', 'Da 6 a 15', 'Da 16 a 30', 'Più di 30', 'Non so'];
+const LINEE = ['Nessuna linea', 'ADSL', 'Fibra FTTC', 'Fibra FTTH', 'Radio o FWA', 'Non so'];
 
 function vuole_json(): bool
 {
@@ -89,17 +92,42 @@ $argomento = riga('argomento', 60);
 $pagina = riga('pagina', 30);
 $servizio = riga('servizio', 60);
 $urgenza = riga('urgenza', 40);
+$indirizzo = riga('indirizzo', 160);
+$cap = riga('cap', 5);
+$comune = riga('comune', 80);
+$provincia = mb_strtoupper(riga('provincia', 2));
+$postazioni = riga('postazioni', 30);
+$linea = riga('linea', 30);
+$operatore = riga('operatore', 60);
+// Servizi di interesse (più scelte): si tengono solo quelli dell'elenco.
+$interessi = is_array($_POST['servizi'] ?? null)
+    ? array_values(array_intersect(SERVIZI, array_map('strval', $_POST['servizi'])))
+    : [];
+$verifica = $pagina === 'verifica';
 $messaggio = trim(str_replace("\r\n", "\n", (string)($_POST['messaggio'] ?? '')));
 $messaggio = mb_substr(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', $messaggio) ?? '', 0, 5000);
 
 if ($nome === '') {
     rispondi(422, 'Scrivi nome e cognome.');
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    rispondi(422, "Controlla l'indirizzo email.");
-}
-if ($messaggio === '') {
-    rispondi(422, 'Scrivi il messaggio.');
+if ($verifica) {
+    // Verifica copertura: basta un recapito (email o telefono); il messaggio è facoltativo.
+    if ($email === '' && $telefono === '') {
+        rispondi(422, 'Scrivi almeno uno tra email e telefono.');
+    }
+    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        rispondi(422, "Controlla l'indirizzo email.");
+    }
+    if ($indirizzo === '' || $comune === '') {
+        rispondi(422, "Scrivi l'indirizzo della sede e il comune.");
+    }
+} else {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        rispondi(422, "Controlla l'indirizzo email.");
+    }
+    if ($messaggio === '') {
+        rispondi(422, 'Scrivi il messaggio.');
+    }
 }
 if (empty($_POST['privacy'])) {
     rispondi(422, "Per inviare il messaggio serve il consenso all'informativa privacy.");
@@ -108,34 +136,46 @@ if (!in_array($argomento, ARGOMENTI, true)) {
     $argomento = 'Altro';
 }
 $servizio = in_array($servizio, SERVIZI, true) ? $servizio : '';
+$postazioni = in_array($postazioni, POSTAZIONI, true) ? $postazioni : '';
+$linea = in_array($linea, LINEE, true) ? $linea : '';
+$cap = preg_match('/^[0-9]{5}$/', $cap) ? $cap : '';
+$provincia = preg_match('/^[A-Z]{2}$/', $provincia) ? $provincia : '';
 $urgenza = in_array($urgenza, URGENZE, true) ? $urgenza : '';
-$assistenza = $argomento === 'Assistenza tecnica';
+$assistenza = !$verifica && $argomento === 'Assistenza tecnica';
 
 date_default_timezone_set('Europe/Rome');
 $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
     . "Nome e cognome: $nome\n"
-    . "Email: $email\n"
+    . 'Email: ' . ($email !== '' ? $email : '-') . "\n"
     . 'Telefono: ' . ($telefono !== '' ? $telefono : '-') . "\n"
     . 'Azienda: ' . ($azienda !== '' ? $azienda : '-') . "\n"
     . "Argomento: $argomento\n"
     . ($servizio !== '' ? "Servizio: $servizio\n" : '')
     . ($urgenza !== '' ? "Gravità: $urgenza\n" : '')
+    . ($verifica
+        ? "\nIndirizzo della sede: $indirizzo\n"
+            . 'CAP, comune e provincia: ' . trim("$cap $comune" . ($provincia !== '' ? " ($provincia)" : '')) . "\n"
+            . 'Persone che usano la rete: ' . ($postazioni !== '' ? $postazioni : '-') . "\n"
+            . 'Linea attuale: ' . ($linea !== '' ? $linea : '-') . ($operatore !== '' ? " con $operatore" : '') . "\n"
+            . 'Servizi di interesse: ' . ($interessi ? implode(', ', $interessi) : '-') . "\n\n"
+        : '')
     . 'Pagina: ' . ($pagina !== '' ? $pagina : '-') . "\n"
     . 'Data: ' . date('d/m/Y H:i') . "\n\n"
-    . "Messaggio:\n$messaggio\n\n"
+    . ($verifica ? 'Note:' : 'Messaggio:') . "\n" . ($messaggio !== '' ? $messaggio : '-') . "\n\n"
     . "Consenso all'informativa privacy: sì\n";
 
-$intestazioni = implode("\r\n", [
-    'From: ' . intestazione('Sito Idealogy') . ' <' . MITTENTE . '>',
-    'Reply-To: ' . intestazione($nome) . ' <' . $email . '>',
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-]);
+$intestazioni = implode("\r\n", array_merge(
+    ['From: ' . intestazione('Sito Idealogy') . ' <' . MITTENTE . '>'],
+    // Rispondi: va a chi ha scritto, se ha lasciato l'email
+    $email !== '' ? ['Reply-To: ' . intestazione($nome) . ' <' . $email . '>'] : [],
+    ['MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit']
+));
 
-$oggetto = $assistenza
+$oggetto = $verifica
+    ? intestazione("Verifica copertura: $comune – $nome")
+    : ($assistenza
     ? intestazione('Assistenza: ' . ($urgenza !== '' ? "$urgenza – " : '') . ($servizio !== '' ? "$servizio – " : '') . $nome)
-    : intestazione("Sito: $argomento – $nome");
+    : intestazione("Sito: $argomento – $nome"));
 if (!mail($assistenza ? DESTINATARIO_ASSISTENZA : DESTINATARIO, $oggetto, $corpo, $intestazioni, PARAMETRI_MAIL)) {
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
 }
