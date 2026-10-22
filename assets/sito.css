@@ -66,6 +66,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 @keyframes drop-dx{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .drop-dx .drop-1{left:auto;right:0;transform:none;width:300px;animation-name:drop-dx}
 .drop-1 ul{grid-template-columns:minmax(0,1fr)}
+.has-drop:not(.drop-dx) .drop-1{width:320px}
 .drop-a{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;color:var(--ink);text-decoration:none}
 .drop-a:hover{background:var(--bg);color:var(--ink)}
 .drop-a[aria-current="page"]{background:var(--bg)}
