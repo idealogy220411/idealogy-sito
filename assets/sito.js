@@ -89,7 +89,7 @@ document.addEventListener('keydown',e=>{
    Finché qui sotto ci sono le X non parte niente: nessun banner, nessun cookie.
    Con i codici veri compare il banner e gli strumenti si caricano solo dopo il consenso. */
 const MISURA={
-  analytics:'G-XXXXXXXXXX',            // Google Analytics 4: ID di misurazione
+  analytics:'G-XLXZ86NL3Z',            // Google Analytics 4: ID di misurazione
   ads:'AW-XXXXXXXXXX',                 // Google Ads: ID del tag
   conversioni:{                        // Google Ads: etichette delle conversioni (la parte dopo la barra in «AW-…/etichetta»)
     contatti:'XXXXXXXXXX', verifica:'XXXXXXXXXX', partner:'XXXXXXXXXX'
@@ -143,16 +143,17 @@ function bannerConsenso(daUtente){
   if(b){ b.hidden=false; b.querySelector('.cs-b').focus(); return; }
   const cookie=document.querySelector('a[href$="cookie/"]');
   const linkCookie=cookie?cookie.getAttribute('href'):'cookie/';
+  const conStat=vero(MISURA.analytics), conAds=vero(MISURA.ads);   // il banner parla solo degli strumenti attivi
   b=document.createElement('div'); b.id='consenso'; b.className='consenso';
   b.setAttribute('role','region'); b.setAttribute('aria-label','Consenso ai cookie');
   b.innerHTML=`<div class="cs-in">
     <button type="button" class="cs-x" data-cs="rifiuta" aria-label="Chiudi e rifiuta i cookie facoltativi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="cs-t">I cookie li scegli tu</p>
-    <p class="cs-p">Con il tuo consenso usiamo i cookie di Google Analytics, per capire come viene usato il sito, e di Google Ads, per misurare i risultati della pubblicità. Puoi cambiare idea quando vuoi da «Preferenze cookie» in fondo alla pagina. <a href="${linkCookie}">Leggi la cookie policy</a>.</p>
+    <p class="cs-p">Con il tuo consenso usiamo i cookie di ${conAds?'Google Analytics, per capire come viene usato il sito, e di Google Ads, per misurare i risultati della pubblicità':'Google Analytics, per capire come viene usato il sito e migliorarlo'}. Puoi cambiare idea quando vuoi da «Preferenze cookie» in fondo alla pagina. <a href="${linkCookie}">Leggi la cookie policy</a>.</p>
     <div class="cs-scelte" hidden>
       <label class="cs-opz"><input type="checkbox" checked disabled> <span><strong>Necessari</strong> ricordano le tue scelte, sempre attivi</span></label>
-      <label class="cs-opz"><input type="checkbox" name="stat"> <span><strong>Statistiche</strong> Google Analytics</span></label>
-      <label class="cs-opz"><input type="checkbox" name="pubbl"> <span><strong>Pubblicità</strong> Google Ads</span></label>
+      ${conStat?'<label class="cs-opz"><input type="checkbox" name="stat"> <span><strong>Statistiche</strong> Google Analytics</span></label>':''}
+      ${conAds?'<label class="cs-opz"><input type="checkbox" name="pubbl"> <span><strong>Pubblicità</strong> Google Ads</span></label>':''}
     </div>
     <div class="cs-btn">
       <button type="button" class="cs-b" data-cs="rifiuta">Rifiuta</button>
@@ -163,15 +164,16 @@ function bannerConsenso(daUtente){
   </div>`;
   document.body.appendChild(b);
   const pannello=b.querySelector('.cs-scelte');
-  if(scelta){ pannello.querySelector('[name="stat"]').checked=scelta.stat; pannello.querySelector('[name="pubbl"]').checked=scelta.pubbl; }
+  const casella=n=>pannello.querySelector(`[name="${n}"]`);
+  if(scelta){ if(casella('stat')) casella('stat').checked=scelta.stat; if(casella('pubbl')) casella('pubbl').checked=scelta.pubbl; }
   b.addEventListener('click',e=>{
     const t=e.target.closest('[data-cs]'); if(!t) return;
     const azione=t.dataset.cs;
-    if(azione==='scegli'){ pannello.hidden=false; t.hidden=true; b.querySelector('[data-cs="salva"]').hidden=false; pannello.querySelector('[name="stat"]').focus(); return; }
+    if(azione==='scegli'){ pannello.hidden=false; t.hidden=true; b.querySelector('[data-cs="salva"]').hidden=false; (casella('stat')||casella('pubbl')).focus(); return; }
     const prima=scelta;
     if(azione==='accetta') scelta=salvaScelta(true,true);
     else if(azione==='rifiuta') scelta=salvaScelta(false,false);
-    else scelta=salvaScelta(pannello.querySelector('[name="stat"]').checked,pannello.querySelector('[name="pubbl"]').checked);
+    else scelta=salvaScelta(!!(casella('stat')&&casella('stat').checked),!!(casella('pubbl')&&casella('pubbl').checked));
     b.hidden=true;
     /* Se togli un consenso già dato, la pagina si ricarica così gli strumenti si fermano */
     if(gtagPronto&&prima&&((prima.stat&&!scelta.stat)||(prima.pubbl&&!scelta.pubbl))) location.reload();
