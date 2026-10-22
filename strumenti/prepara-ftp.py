@@ -24,6 +24,7 @@ PROVA = '--prova' in sys.argv
 # Cartella sul server: serve alla pagina «non trovata», che si apre da qualsiasi indirizzo
 CARTELLA = next((a.split('=', 1)[1].strip('/') for a in sys.argv if a.startswith('--cartella=')), 'nuovo' if PROVA else '')
 BASE = '/' + CARTELLA + '/' if CARTELLA else '/'
+DOMINIO = 'https://www.idealogy.it'
 
 HTACCESS = """# Impostazioni del server (Apache). Ogni blocco si attiva solo se il modulo c'è.
 DirectoryIndex index.html
@@ -117,7 +118,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg'):
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -129,6 +130,8 @@ def main():
         html = pagina.read_text(encoding='utf-8')
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
+        # immagine per le condivisioni: indirizzo completo, nella cartella del sito sul server
+        html = html.replace(DOMINIO + '/assets/condivisione.jpg', DOMINIO + BASE + 'assets/condivisione.jpg')
         if PROVA:
             html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
         dest = USCITA / pagina.relative_to(RADICE)
