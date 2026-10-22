@@ -75,6 +75,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 
 ## Prima di pubblicare il sito
 
+- **Motori di ricerca**: ogni pagina ha l'indirizzo ufficiale (`canonical`) e i dati per Google (azienda nella home, percorso in ogni pagina, domande frequenti dove ci sono). `prepara-ftp.py` crea `sitemap.xml` e, solo per il sito vero, `robots.txt`. Dopo la pubblicazione: inviare la mappa del sito a Google Search Console e preparare i reindirizzamenti dai vecchi indirizzi.
 - Pagina Connettività in fibra: completare i segnaposto rossi `[DA INSERIRE]`: prezzi «da … €» delle tre velocità FTTH, prezzo FTTC e prezzi dei profili Basic, Professional e Premium. FTTO, GBE e il profilo «Su progetto» restano «su progetto».
 - Pagina Assistenza: i testi di «Prima di chiamarci» e delle domande frequenti sono una **bozza da controllare**; link delle app, manuali dei telefoni e server della posta sono segnaposto rossi `[DA INSERIRE]`.
 - Creare la casella `sito@idealogy.it` (o cambiare `MITTENTE` in `invia.php`) e fare una prova d'invio sul server.

@@ -11,6 +11,7 @@ superflui da HTML e CSS, aggiunge ai link di sito.css e sito.js un numero di ver
 (così il browser scarica subito i file nuovi) e scrive il file .htaccess.
 I file originali non vengono toccati.
 """
+import datetime
 import hashlib
 import pathlib
 import re
@@ -130,8 +131,8 @@ def main():
         html = pagina.read_text(encoding='utf-8')
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
         html = re.sub(r'(assets/sito\.js)"', r'\1?v=' + v_js + '"', html)
-        # immagine per le condivisioni: indirizzo completo, nella cartella del sito sul server
-        html = html.replace(DOMINIO + '/assets/condivisione.jpg', DOMINIO + BASE + 'assets/condivisione.jpg')
+        # indirizzi completi (pagina ufficiale, condivisioni, dati per Google): nella cartella del sito sul server
+        html = html.replace(DOMINIO + '/', DOMINIO + BASE)
         if PROVA:
             html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, nofollow">', 1)
         dest = USCITA / pagina.relative_to(RADICE)
@@ -148,6 +149,22 @@ def main():
     html = html.replace('href="#contenuto"', 'href="404.html#contenuto"')
     (USCITA / '404.html').write_text(html, encoding='utf-8')
     shutil.rmtree(USCITA / 'non-trovata')
+
+    # Mappa del sito per i motori di ricerca (la pagina «non trovata» non c'è)
+    oggi = datetime.date.today().isoformat()
+    righe = []
+    for pagina in pagine:
+        cartella = pagina.parent.relative_to(RADICE).as_posix()
+        if cartella == 'non-trovata':
+            continue
+        indirizzo = DOMINIO + BASE + ('' if cartella == '.' else cartella + '/')
+        priorita = '1.0' if cartella == '.' else '0.5' if cartella in ('privacy', 'cookie') else '0.8'
+        righe.append(f'  <url><loc>{indirizzo}</loc><lastmod>{oggi}</lastmod><priority>{priorita}</priority></url>')
+    (USCITA / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(righe) + '\n</urlset>\n', encoding='utf-8')
+    # robots.txt solo per il sito vero: nella cartella di prova i motori di ricerca non lo leggono
+    if not PROVA:
+        (USCITA / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}{BASE}sitemap.xml\n', encoding='utf-8')
 
     # Nella cartella principale c'è già il .htaccess del sito attuale: non va sovrascritto, ma unito a mano
     nome_ht = '.htaccess' if PROVA else 'htaccess-da-unire.txt'
