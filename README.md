@@ -86,4 +86,4 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 - Pagina Intelligenza artificiale: testi, conversazione di esempio e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
 - Pagina Centralino in cloud: testi e domande frequenti sono una **bozza da controllare**; nessun prezzo (canone per interno, su preventivo).
 - Pagina Telefonia VoIP: testi dei passi e domande frequenti sono una **bozza da controllare**; nessun prezzo (su preventivo).
-- Link, numeri e dati aziendali (1000+ clienti, profili, contatti, P.IVA) sono quelli del design: da ricontrollare.
+- Link, numeri e dati aziendali (1500+ clienti, profili, contatti, P.IVA) sono quelli del design: da ricontrollare.
