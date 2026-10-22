@@ -49,10 +49,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Intestazione e menù */
 .hdr{position:relative;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid var(--navy-line)}
 .hdr-wrap{max-width:var(--wrap);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px 28px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.logo-n{display:flex;flex-direction:column;line-height:1}
-.logo-t{font-size:30px;font-weight:300;letter-spacing:-.5px}
-.logo-s{font-size:7px;letter-spacing:1.6px;color:var(--on-dark-2);margin-top:3px}
+.logo{display:flex;align-items:center;color:#fff;text-decoration:none}
+.logo picture,.logo-img{display:block}
+.logo-img{height:48px;width:auto}
 .nav-desk{flex:1 1 auto;display:flex;justify-content:center}
 .nav-desk>ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:500}
 .nav-a{display:block;color:#fff;text-decoration:none;padding:12px 16px;border-radius:var(--pill);transition:background .2s;white-space:nowrap}
@@ -148,7 +147,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Piede */
 .foot{background:var(--navy-deep);color:var(--on-dark);font-size:14px}
 .foot-grid{max-width:var(--wrap);margin:0 auto;padding:64px 24px 32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.foot-logo{font-size:26px;font-weight:300;color:#fff}
+.foot-logo img{display:block;height:40px;width:auto}
 .foot address{font-style:normal;margin-top:14px;line-height:1.8}
 .foot-h{margin:0 0 12px;color:#fff;font-weight:700}
 .foot ul{list-style:none;padding:0;margin:0;line-height:2.1}
@@ -166,6 +165,8 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
 /* Misure dello schermo */
 @media (min-width: 1101px){.mob-panel{display:none!important}}
 @media (max-width: 1100px){.nav-desk,.hdr-cta{display:none}.burger{display:flex}}
+/* Schermi medi: logo senza sottotitolo e voci più strette, così il menù sta su una riga */
+@media (min-width: 1101px) and (max-width: 1240px){.logo-img{height:36px}.hdr-wrap{column-gap:16px}.nav-a{padding:12px 12px}}
 @media (max-width: 960px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width: 480px){.foot-grid{grid-template-columns:1fr}}
 @media (max-width: 640px){
@@ -176,7 +177,7 @@ button.nav-a{font:inherit;display:flex;align-items:center;gap:6px;background:tra
   .tb-btn{padding:6px 14px;font-size:12px}
   .hdr-wrap{padding:10px 16px}
   .mob-panel{padding:8px 16px 24px}
-  .logo-t{font-size:24px}.logo-s{display:none}
+  .logo-img{height:36px}
   .modal{padding:22px}
 }
 

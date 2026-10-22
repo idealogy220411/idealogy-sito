@@ -29,6 +29,8 @@ def adatta(html, cartella):
             return m.group(0)
         return 'href="../{}"'.format('' if v == './' else v)
     html = re.sub(r'href="([^"]*)"', href, html)
+    # immagini (logo): stesse regole dei link
+    html = re.sub(r'(src|srcset)="assets/', r'\1="../assets/', html)
     # «Scrivi» apre il modulo a comparsa solo nella home; altrove porta alla pagina Contatti
     html = html.replace(' id="apri-contatti" aria-haspopup="dialog"', '')
     # voce attiva: quella della pagina aperta

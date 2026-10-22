@@ -24,6 +24,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `assets/sito.css` | Parti comuni a tutte le pagine: colori, testo, barra in alto, menù, menù a cassetto, modulo, pulsanti, piede |
 | `assets/sito.js` | Comportamenti comuni: menù Servizi, menù a cassetto, modulo «Scrivi», invio dei moduli, tasto Esc |
 | `assets/fonts/` | Font Poppins (300–800) serviti dal sito, con la licenza `OFL.txt` |
+| `assets/logo-idealogy.svg`, `logo-idealogy-breve.svg` | Logo ufficiale in negativo (bianco e giallo, per fondo scuro): completo e senza sottotitolo (telefono e schermi medi) |
 | `assets/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Icona del sito (scheda del browser, schermata Home del telefono) |
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |

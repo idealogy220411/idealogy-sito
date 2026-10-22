@@ -117,7 +117,7 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'):
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
@@ -138,7 +138,7 @@ def main():
     # Pagina «non trovata»: 404.html nella cartella del sito, con i link che partono da BASE
     nt = USCITA / 'non-trovata' / 'index.html'
     html = nt.read_text(encoding='utf-8')
-    for attr in ('href', 'src', 'action'):
+    for attr in ('href', 'src', 'srcset', 'action'):
         html = html.replace(f'{attr}="../', f'{attr}="')
     html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{BASE}">', 1)
     # con <base> i link solo-ancora porterebbero alla home: «Salta al contenuto» punta alla pagina stessa
