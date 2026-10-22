@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chi siamo – Idealogy</title>
-<meta name="description" content="Idealogy nasce ad Arezzo: connettività dati, fonia, IT e cloud computing per oltre 1000 clienti con rapporti di lavoro continuativi. Chi siamo, la nostra mission e cosa facciamo.">
+<meta name="description" content="Idealogy nasce ad Arezzo: connettività dati, fonia, IT e cloud computing per oltre 1000 clienti con rapporti di lavoro continuativi. Chi siamo, la nostra mission, i nostri valori e cosa facciamo.">
 <link rel="preload" href="../assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/poppins-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/sito.css">
@@ -40,6 +40,19 @@
 .mission p{color:var(--ink-2);font-size:15px}
 .n-sun{background:var(--sun);color:var(--navy)}.n-blue{background:var(--blue);color:#fff}.n-navy{background:var(--navy);color:#fff}.n-ok{background:var(--ok);color:var(--navy)}
 
+/* Valori */
+.valori{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.valori li{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.valori .svc-ico{margin-bottom:18px}
+.valori h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.valori p{color:var(--ink-2);font-size:15px}
+
+/* Il nostro ruolo (dentro Cosa facciamo) */
+.ruolo{margin-top:48px;padding-top:40px;border-top:1px solid var(--navy-edge)}
+.ruolo h3{font-size:22px;font-weight:700;color:#fff}
+.ruolo-q{margin-top:14px;max-width:900px;font-size:22px;line-height:1.5;font-weight:500;color:#fff}
+.ruolo-q em{font-style:normal;color:var(--sun)}
+
 /* Cosa facciamo */
 .cosa{background:var(--navy);color:#fff}
 .cosa .h-sec{color:#fff}
@@ -60,6 +73,8 @@
 /* Misure dello schermo */
 @media (max-width: 960px){.cs-grid,.cosa-in{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (max-width: 720px){.mission{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 960px){.valori{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 640px){.valori li{padding:22px}.ruolo-q{font-size:19px}}
 @media (max-width: 420px){.cosa-svc{grid-template-columns:minmax(0,1fr)}}
 @media (max-width: 640px){.pbx{padding:24px}.mission li{padding:22px}}
 @media (prefers-reduced-motion: reduce){.cosa-svc a{transition:none}}
@@ -119,6 +134,7 @@
             <ul>
               <li><a href="../chi-siamo/" class="drop-a" aria-current="page"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><strong>Chi è Idealogy</strong><span class="sub">Nati ad Arezzo, 1000+ clienti</span></span></a></li>
               <li><a href="../chi-siamo/#mission" class="drop-a"><span class="ico bg-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#FFFFFF"/></svg></span><span><strong>La nostra mission</strong><span class="sub">Qualità, fiducia, semplicità</span></span></a></li>
+              <li><a href="../chi-siamo/#valori" class="drop-a"><span class="ico bg-sun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><strong>I nostri valori</strong><span class="sub">Integrità, impegno, innovazione</span></span></a></li>
               <li><a href="../chi-siamo/#cosa-facciamo" class="drop-a"><span class="ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/></svg></span><span><strong>Cosa facciamo</strong><span class="sub">Comunicazione, IT e cloud</span></span></a></li>
             </ul>
           </div>
@@ -173,6 +189,7 @@
         <ul class="mob-sub" id="sub-chi-mob" hidden>
           <li><a href="../chi-siamo/" aria-current="page">Chi è Idealogy</a></li>
           <li><a href="../chi-siamo/#mission">La nostra mission</a></li>
+          <li><a href="../chi-siamo/#valori">I nostri valori</a></li>
           <li><a href="../chi-siamo/#cosa-facciamo">Cosa facciamo</a></li>
         </ul>
       </li>
@@ -261,6 +278,29 @@
   </div>
 </section>
 
+<!-- Valori -->
+<section class="sec cs" id="valori" aria-labelledby="valori-title">
+  <p class="eyebrow"><span class="dots" aria-hidden="true">●●● </span>I NOSTRI VALORI</p>
+  <h2 class="h-sec" id="valori-title">Quello in cui crediamo.</h2>
+  <ul class="valori">
+    <li>
+      <span class="svc-ico bg-sun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1130" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+      <h3>Assoluta integrità</h3>
+      <p>Crediamo nella completa trasparenza e nella fiducia reciproca.</p>
+    </li>
+    <li>
+      <span class="svc-ico bg-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M7 11l3-3a2.8 2.8 0 0 1 4 0l1 1"/><path d="M2 12l5-5 4 1M22 12l-5-5-5 4 3 3a1.5 1.5 0 0 0 2 0"/><path d="M6 15l3 3M9 13l3 3M4 13l6 6"/></svg></span>
+      <h3>Totale impegno</h3>
+      <p>Gli uni con gli altri e verso i clienti. Rispettiamo i nostri impegni e facciamo sempre ciò che diciamo.</p>
+    </li>
+    <li>
+      <span class="svc-ico bg-navy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
+      <h3>Spirito imprenditoriale</h3>
+      <p>Abbiamo un atteggiamento flessibile verso il fare: condividiamo idee e conoscenze, troviamo energia nell'innovazione ed entusiasmo in un'azienda sana, dinamica e in continua crescita.</p>
+    </li>
+  </ul>
+</section>
+
 <!-- Cosa facciamo -->
 <section class="cosa cs" id="cosa-facciamo" aria-labelledby="cosa-title">
   <div class="sec">
@@ -276,6 +316,10 @@
         <li><a href="../siti-web-domini-email/">Web, domini ed email →</a></li>
         <li><a href="../datacenter-cloud/">Datacenter e cloud →</a></li>
       </ul>
+    </div>
+    <div class="ruolo">
+      <h3>Il nostro ruolo in questo futuro</h3>
+      <p class="ruolo-q">Saremo gli <em>esperti leader nei servizi digitali</em> e renderemo semplice ciò che è complesso. Useremo la nostra competenza nei sistemi, nelle reti e nella comunicazione per aiutare i nostri clienti, con <em>umiltà ed entusiasmo</em>, a migliorare la competitività delle loro organizzazioni.</p>
     </div>
   </div>
 </section>

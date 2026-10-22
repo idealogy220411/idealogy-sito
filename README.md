@@ -15,7 +15,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `centralino-cloud/index.html` | Servizio Centralino in cloud (Idealogy PBX): funzioni, viaggio di una chiamata, perché nel cloud, integrazioni, come si parte, domande frequenti |
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
-| `chi-siamo/index.html` | Chi siamo: chi è Idealogy, la nostra mission, cosa facciamo (testi dal sito attuale, sistemati) |
+| `chi-siamo/index.html` | Chi siamo: chi è Idealogy, la nostra mission, i nostri valori, cosa facciamo e il nostro ruolo (testi dal sito attuale, sistemati) |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
 | `non-trovata/index.html` | Pagina «non trovata» (404): `prepara-ftp.py` la trasforma in `404.html` e il `.htaccess` la mostra per ogni indirizzo inesistente |
 | `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
