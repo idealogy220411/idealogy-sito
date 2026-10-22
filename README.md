@@ -68,7 +68,7 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 
 - Grafica del sito: blu notte, giallo, Poppins da 300 a 800 (in `assets/fonts/`, niente Google Fonts), animazioni.
 - Anteprima pubblicata (privata, con tutte le pagine): https://claude.ai/artifact/VgBBtikNTuH4RBEyNbHyTw. Lì i moduli non mandano niente.
-- Contiene: barra dei contatti, menù (con «Servizi» a tendina; sotto i 1.100 px menù a cassetto), tre scene che scorrono da sole ogni 8 secondi (fibra, centralino, IA), nastro dei servizi, numeri, servizi, per chi lavoriamo, profili, Idealogylogòs, verifica della copertura, chi siamo, piede.
+- Contiene: barra dei contatti, menù (con «Servizi» a tendina; sotto i 1.100 px menù a cassetto), cinque scene che scorrono da sole ogni 8 secondi (fibra, telefonia VoIP, centralino, IA, datacenter e cloud), nastro dei servizi, numeri, servizi, per chi lavoriamo, profili, Idealogylogòs, verifica della copertura, chi siamo, piede.
 - Le scene si fermano con il pulsante pausa o tenendo il mouse sopra. Con «Riduci movimento» attivo nel sistema le animazioni si fermano e le scene non scorrono.
 - Esc chiude il modulo «Scrivi» e i menù aperti.
 - Provata da 320 a 1920 px: le griglie passano da 4 (servizi: 3) a 2 a 1 colonna, così le righe sono sempre piene.

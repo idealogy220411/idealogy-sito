@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#0B1130">
 <style>
 /* Home page: parti proprie della home (le parti comuni sono in assets/sito.css) */
-/* In evidenza: tre scene che scorrono */
+/* In evidenza: cinque scene che scorrono */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden}
 .hero-pad{position:relative;max-width:var(--wrap);margin:0 auto;padding:64px 24px 40px}
 .slides{display:grid}
@@ -44,6 +44,8 @@
 .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .lead+.btns{margin-top:32px}
 .f-voip{left:0;top:34%}.f-giga{right:0;top:5%}.f-banda{left:6%;bottom:18%}
+.f-hd{left:0;top:42%}.f-num{right:0;top:44%}.f-bk{left:0;top:6%}.f-dc{right:0;bottom:4%}
+.f-hd .float-txt{gap:4px;line-height:1.1}
 .f-voip .float-txt{gap:4px;line-height:1.1}
 .ivr{position:absolute;left:0;top:44%;width:232px;background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
 .toast-card{position:absolute;right:0;top:40%;width:220px;background:var(--surface);color:var(--ink);border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center}
@@ -167,6 +169,8 @@
 @media (max-width: 560px){.who-grid,.prof-grid{grid-template-columns:1fr}}
 @media (max-width: 520px){.trust-grid{grid-template-columns:1fr}}
 @media (max-width: 420px){.values{grid-template-columns:1fr}}
+/* Cinque schede: su schermi medi stanno tutte su una riga, i comandi vanno sotto */
+@media (max-width: 1240px){.tabs{flex-basis:100%}.tab{flex:1 1 0;min-width:0}.tab-t{font-size:13px}}
 @media (max-width: 640px){
   .hero-pad{padding:36px 16px 24px}
   .m-hide{display:none}
@@ -352,7 +356,7 @@
 
 <main id="contenuto">
 
-<!-- In evidenza: tre scene -->
+<!-- In evidenza: cinque scene -->
 <section class="hero" id="hero" aria-label="In evidenza" aria-roledescription="carousel">
   <div class="hero-dots" aria-hidden="true"></div>
   <div class="glow glow-b drift" aria-hidden="true"></div>
@@ -362,7 +366,7 @@
     <div class="slides" id="scene" aria-live="off">
 
       <!-- Scena 1 · Connettività -->
-      <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 di 3: Connettività">
+      <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 di 5: Connettività">
         <div class="slide-txt">
           <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>01 · CONNETTIVITÀ IN FIBRA</p>
           <h1 class="h-hero" id="hero-title"><span class="in d1">Connessi.</span><span class="in d2"><span class="shine">Sempre.</span></span></h1>
@@ -418,17 +422,61 @@
         </div>
       </div>
 
-      <!-- Scena 2 · Centralino -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 di 3: Centralino in cloud">
+      <!-- Scena 2 · Telefonia VoIP -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 di 5: Telefonia VoIP">
         <div class="slide-txt">
-          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>02 · CENTRALINO IN CLOUD</p>
-          <h2 class="h-slide"><span class="in d1">Il centralino</span><span class="in d2">che vive <span class="shine-b">nel cloud.</span></span></h2>
+          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>02 · TELEFONIA VOIP</p>
+          <h2 class="h-slide"><span class="in d1">Chiamate chiare,</span><span class="in d2">numeri <span class="shine-b">tuoi.</span></span></h2>
+          <p class="lead in d3">Linee VoIP in HD con i numeri che hai già, anche da ISDN. Numeri verdi, selezione passante, fax virtuale e telefoni configurati da noi. Flat o a consumo, come preferisci.</p>
+          <ul class="chips in d4">
+            <li>Chiamate HD</li><li>Numero conservato</li><li>Flat o a consumo</li><li>Fax virtuale</li>
+          </ul>
+          <div class="btns in d5">
+            <a href="telefonia-voip/" class="cta btn btn-blue">Scopri la telefonia VoIP →</a>
+            <a href="contatti/#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <div class="slide-art in pop">
+          <svg viewBox="0 0 580 500" width="100%" height="100%" role="img" aria-label="Il telefono dell'ufficio in VoIP HD collegato alla sede, allo smartphone, al fax virtuale e al numero verde">
+          <circle cx="290" cy="250" r="205" fill="none" stroke="#1E2858" stroke-width="2"></circle>
+          <g class="spin2"><circle cx="290" cy="45" r="6" fill="#F2C94C"></circle><circle cx="495" cy="250" r="5" fill="#3D6BF5"></circle><circle cx="85" cy="250" r="4" fill="#FFFFFF"></circle></g>
+          <g stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".6"><path d="M290 250 L120 120"></path><path d="M290 250 L460 120"></path><path d="M290 250 L460 385"></path><path d="M290 250 L120 385"></path></g>
+          <g stroke="#FFE9A3" stroke-width="5" stroke-linecap="round" fill="none"><path class="pkt" d="M120 120 L290 250"></path><path class="pkt k2" d="M290 250 L460 120"></path><path class="pkt k3" d="M290 250 L460 385"></path><path class="pkt k5" d="M290 250 L120 385"></path></g>
+          <circle class="ping" cx="290" cy="250" r="82" fill="none" stroke="#3D6BF5" stroke-width="2"></circle><circle class="ping p2" cx="290" cy="250" r="82" fill="none" stroke="#F2C94C" stroke-width="2"></circle>
+          <circle cx="290" cy="250" r="82" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"></circle>
+          <g class="ring"><rect x="244" y="230" width="92" height="64" rx="12" fill="#FFFFFF"></rect><rect x="234" y="212" width="112" height="24" rx="12" fill="#F2C94C"></rect><rect x="254" y="244" width="36" height="24" rx="4" fill="#0B1130"></rect><g fill="#3D6BF5"><rect class="bar" x="260" y="251" width="4" height="12"></rect><rect class="bar b2" x="268" y="249" width="4" height="14" fill="#F2C94C"></rect><rect class="bar b3" x="276" y="252" width="4" height="11"></rect></g><g fill="#0B1130"><circle cx="304" cy="246" r="3"></circle><circle cx="318" cy="246" r="3"></circle><circle cx="304" cy="260" r="3"></circle><circle cx="318" cy="260" r="3"></circle><circle cx="304" cy="274" r="3"></circle><circle cx="318" cy="274" r="3"></circle><circle cx="262" cy="280" r="3"></circle><circle cx="276" cy="280" r="3"></circle></g></g>
+          <text x="290" y="316" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#9DB2FF" letter-spacing="1.5">VOIP HD</text>
+          <g><rect x="86" y="84" width="68" height="58" rx="6" fill="#2A3B8C"></rect><polygon points="86,84 98,74 164,74 154,84" fill="#3A4DAA"></polygon><g fill="#5B7BF0"><rect x="96" y="94" width="12" height="9"></rect><rect x="114" y="94" width="12" height="9"></rect><rect x="96" y="110" width="12" height="9"></rect><rect x="132" y="110" width="12" height="9"></rect></g><g fill="#F2C94C"><rect class="win w2" x="132" y="94" width="12" height="9"></rect><rect class="win w4" x="114" y="110" width="12" height="9"></rect></g><rect x="112" y="126" width="16" height="16" fill="#0B1130"></rect></g>
+          <text x="120" y="164" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Sede</text>
+          <g class="ring r2"><rect x="436" y="70" width="48" height="92" rx="10" fill="#FFFFFF"></rect><rect x="442" y="80" width="36" height="66" rx="4" fill="#0B1130"></rect><circle cx="460" cy="100" r="8" fill="#C68B5E"></circle><rect x="451" y="114" width="18" height="3" rx="1.5" fill="#FFFFFF"></rect><circle class="node" cx="460" cy="132" r="7" fill="#22A559"></circle></g>
+          <text x="460" y="182" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Smartphone</text>
+          <g><rect x="434" y="352" width="52" height="64" rx="5" fill="#FFFFFF"></rect><path d="M472 352 v12 h14" fill="#E6EAF7"></path><g fill="#B9C0DC"><rect x="442" y="370" width="30" height="4" rx="2"></rect><rect x="442" y="380" width="36" height="4" rx="2"></rect><rect x="442" y="390" width="24" height="4" rx="2"></rect></g><circle cx="478" cy="410" r="12" fill="#3D6BF5"></circle><path d="M472 406 h12 v9 h-12 z M472 406 l6 5 6-5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></path></g>
+          <text x="460" y="440" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Fax virtuale</text>
+          <g><circle cx="120" cy="385" r="30" fill="#F2C94C"></circle><text x="120" y="392" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="800" fill="#0B1130">800</text></g>
+          <text x="120" y="434" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Numero verde</text>
+          </svg>
+          <div class="float f-hd bob m-hide">
+            <span class="float-ico bg-blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span class="float-txt"><strong>Chiamata HD</strong><span class="eqs" aria-hidden="true"><span class="eq"></span><span class="eq e2"></span><span class="eq e3"></span><span class="eq e4"></span><span class="eq e5"></span></span></span>
+          </div>
+          <div class="float f-num bob b-late m-hide">
+            <span class="float-ico bg-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="float-txt"><strong>Numero conservato</strong><span>anche da ISDN</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scena 3 · Centralino -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 di 5: Centralino in cloud">
+        <div class="slide-txt">
+          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>03 · CENTRALINO IN CLOUD</p>
+          <h2 class="h-slide"><span class="in d1">Il centralino</span><span class="in d2">che vive <span class="shine">nel cloud.</span></span></h2>
           <p class="lead in d3">Idealogy PBX: chiamate, chat e collaborazione in un'unica piattaforma, su qualsiasi dispositivo. Nessun apparato da gestire in sede, costi legati solo agli interni attivi.</p>
           <ul class="chips in d4">
             <li>Risponditore IVR</li><li>Code d'attesa</li><li>Numero unico</li><li>App desktop e mobile</li>
           </ul>
           <div class="btns in d5">
-            <a href="centralino-cloud/" class="cta btn btn-blue">Scopri Idealogy PBX →</a>
+            <a href="centralino-cloud/" class="cta btn btn-sun">Scopri Idealogy PBX →</a>
             <a href="contatti/?demo=pbx#modulo" class="btn btn-ghost">Richiedi una demo</a>
           </div>
         </div>
@@ -468,17 +516,17 @@
         </div>
       </div>
 
-      <!-- Scena 3 · Intelligenza artificiale -->
-      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 di 3: Intelligenza artificiale">
+      <!-- Scena 4 · Intelligenza artificiale -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 di 5: Intelligenza artificiale">
         <div class="slide-txt">
-          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>03 · INTELLIGENZA ARTIFICIALE</p>
-          <h2 class="h-slide"><span class="in d1">Dalla voce</span><span class="in d2">al <span class="shine">significato.</span></span></h2>
+          <p class="kicker kicker-b in d0"><span class="pulse live-b" aria-hidden="true"></span>04 · INTELLIGENZA ARTIFICIALE</p>
+          <h2 class="h-slide"><span class="in d1">Dalla voce</span><span class="in d2">al <span class="shine-b">significato.</span></span></h2>
           <p class="lead in d3">Idealogy<strong>logòs</strong> ascolta e comprende ogni conversazione, risponde a ogni ora e passa la chiamata al collega giusto con un riassunto, integrato con il centralino Idealogy PBX.</p>
           <ul class="chips in d4">
             <li>Receptionist virtuale</li><li>IVR conversazionale</li><li>Voicebot WhatsApp</li><li>Anti-frode vocale</li>
           </ul>
           <div class="btns in d5">
-            <a href="intelligenza-artificiale/" class="cta btn btn-sun">Scopri Idealogylogòs →</a>
+            <a href="intelligenza-artificiale/" class="cta btn btn-blue">Scopri Idealogylogòs →</a>
             <a href="contatti/?demo=logos#modulo" class="btn btn-ghost">Prenota una demo</a>
           </div>
         </div>
@@ -522,14 +570,63 @@
         </div>
       </div>
 
+      <!-- Scena 5 · Datacenter e cloud -->
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="5 di 5: Datacenter e cloud">
+        <div class="slide-txt">
+          <p class="kicker in d0"><span class="pulse live" aria-hidden="true"></span>05 · DATACENTER E CLOUD</p>
+          <h2 class="h-slide"><span class="in d1">Server al sicuro,</span><span class="in d2"><span class="shine">in Italia.</span></span></h2>
+          <p class="lead in d3">Server virtuali, backup con ripartenza in caso di guasto e housing per i tuoi server, nel datacenter Idealogy: alimentazione e rete ridondate, sicurezza fisica e monitoraggio 24/7.</p>
+          <ul class="chips in d4">
+            <li>Server virtuali</li><li>Backup e ripartenza</li><li>Housing</li><li>Dati in Italia</li>
+          </ul>
+          <div class="btns in d5">
+            <a href="datacenter-cloud/" class="cta btn btn-sun">Scopri il datacenter →</a>
+            <a href="contatti/#modulo" class="btn btn-ghost">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <div class="slide-art in pop">
+          <svg viewBox="0 0 580 500" width="100%" height="100%" role="img" aria-label="L'ufficio copia i dati negli armadi di server del datacenter Idealogy, protetti e alimentati anche in caso di guasto">
+          <circle cx="290" cy="250" r="205" fill="none" stroke="#1E2858" stroke-width="2"></circle>
+          <g class="spin3"><circle cx="290" cy="45" r="5" fill="#F2C94C"></circle><circle cx="85" cy="250" r="4" fill="#7F98F5"></circle><circle cx="495" cy="250" r="6" fill="#3D6BF5"></circle></g>
+          <g class="bob"><path d="M352 130a30 30 0 0 0-12-58 46 46 0 0 0-88 9 28 28 0 0 0 4 49z" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"></path><text x="294" y="114" text-anchor="middle" font-family="Poppins, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">CLOUD</text></g>
+          <g stroke="#7F98F5" stroke-width="2" stroke-dasharray="4 6" fill="none" opacity=".6"><path d="M250 186 L268 134"></path><path d="M330 186 L316 134"></path><path d="M140 300 L196 300"></path><path d="M384 300 L436 300"></path></g>
+          <g stroke="#FFE9A3" stroke-width="5" stroke-linecap="round" fill="none"><path class="pkt" d="M250 186 L268 134"></path><path class="pkt k2" d="M316 134 L330 186"></path><path class="pkt k3" d="M140 300 L196 300"></path></g>
+          <path class="pkt k4" d="M384 300 L436 300" stroke="#C9D6FF" stroke-width="5" stroke-linecap="round" fill="none"></path>
+          <rect x="196" y="186" width="188" height="214" rx="10" fill="#1A2350" stroke="#3A4680" stroke-width="2"></rect>
+          <g fill="#2A3B8C"><rect x="208" y="200" width="164" height="26" rx="4"></rect><rect x="208" y="234" width="164" height="26" rx="4"></rect><rect x="208" y="268" width="164" height="26" rx="4"></rect><rect x="208" y="302" width="164" height="26" rx="4"></rect><rect x="208" y="336" width="164" height="26" rx="4"></rect></g>
+          <g><circle class="beacon" cx="222" cy="213" r="4" fill="#22A559"></circle><circle cx="236" cy="213" r="4" fill="#22A559"></circle><circle class="beacon" cx="222" cy="247" r="4" fill="#22A559"></circle><circle cx="236" cy="247" r="4" fill="#F2C94C"></circle><circle cx="222" cy="281" r="4" fill="#22A559"></circle><circle class="beacon" cx="236" cy="281" r="4" fill="#22A559"></circle><circle class="beacon" cx="222" cy="315" r="4" fill="#22A559"></circle><circle cx="236" cy="315" r="4" fill="#22A559"></circle><circle cx="222" cy="349" r="4" fill="#22A559"></circle><circle class="beacon" cx="236" cy="349" r="4" fill="#F2C94C"></circle></g>
+          <g fill="#5B7BF0"><rect x="256" y="211" width="100" height="4" rx="2"></rect><rect x="256" y="245" width="100" height="4" rx="2"></rect><rect x="256" y="279" width="100" height="4" rx="2"></rect><rect x="256" y="313" width="100" height="4" rx="2"></rect><rect x="256" y="347" width="100" height="4" rx="2"></rect></g>
+          <g fill="#F2C94C"><rect class="scan" x="256" y="211" width="34" height="4" rx="2"></rect><rect class="scan s2" x="276" y="279" width="34" height="4" rx="2"></rect><rect class="scan s3" x="266" y="347" width="34" height="4" rx="2"></rect></g>
+          <rect x="230" y="370" width="120" height="18" rx="4" fill="#0B1130"></rect><text x="290" y="383" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="600" fill="#C9D6FF" letter-spacing="1.5">IDEALOGY DC</text>
+          <g><rect x="74" y="262" width="66" height="76" fill="#26357A"></rect><polygon points="74,262 88,252 154,252 140,262" fill="#33449A"></polygon><rect x="140" y="262" width="14" height="76" fill="#1B2662"></rect><g fill="#5B7BF0"><rect x="84" y="274" width="12" height="9"></rect><rect x="118" y="274" width="12" height="9"></rect><rect x="84" y="294" width="12" height="9"></rect></g><g fill="#F2C94C"><rect class="win w3" x="101" y="274" width="12" height="9"></rect><rect class="win w5" x="118" y="294" width="12" height="9"></rect></g><rect x="100" y="318" width="16" height="20" fill="#0B1130"></rect></g>
+          <text x="112" y="360" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Ufficio</text>
+          <g><path d="M464 270l28 11v20c0 16-12 29-28 32-16-3-28-16-28-32v-20z" fill="#1A2350" stroke="#3D6BF5" stroke-width="3"></path><rect x="455" y="294" width="18" height="14" rx="3" fill="#F2C94C"></rect><path d="M459 294v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#F2C94C" stroke-width="2.5"></path></g>
+          <text x="464" y="356" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Dati in Italia</text>
+          <path d="M206 434 H374" stroke="#F2C94C" stroke-width="3" fill="none"></path><path class="fiber" d="M206 434 H374" stroke="#FFF4CC" stroke-width="5" stroke-linecap="round" fill="none"></path>
+          <g><circle cx="290" cy="434" r="18" fill="#F2C94C"></circle><path d="M293 422l-10 14h8l-3 10 10-14h-8z" fill="#0B1130"></path></g>
+          <text x="290" y="474" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" fill="#B9C0DC">Energia ridondata</text>
+          </svg>
+          <div class="float f-bk bob b-mid m-hide">
+            <span class="float-ico bg-ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+            <span class="float-txt"><strong>Backup completato</strong><span>copia al sicuro</span></span>
+          </div>
+          <div class="float f-dc bob b-late m-hide">
+            <span class="float-ico bg-navy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F2C94C" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></span>
+            <span class="float-txt"><strong>Server attivi</strong><span class="ok-txt"><span class="pulse-g live-g" aria-hidden="true"></span>monitorati 24/7</span></span>
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- Comandi delle scene -->
     <div class="hero-ctl">
       <div class="tabs">
         <button type="button" class="tab on" aria-current="true" aria-label="Mostra Connettività in fibra"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">01</span> <span class="tab-l">Connettività in fibra</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Centralino in cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">02</span> <span class="tab-l">Centralino in cloud</span></span></button>
-        <button type="button" class="tab" aria-current="false" aria-label="Mostra Intelligenza artificiale"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">03</span> <span class="tab-l">Intelligenza artificiale</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Telefonia VoIP"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">02</span> <span class="tab-l">Telefonia VoIP</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Centralino in cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">03</span> <span class="tab-l">Centralino in cloud</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Intelligenza artificiale"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">04</span> <span class="tab-l">Intelligenza artificiale</span></span></button>
+        <button type="button" class="tab" aria-current="false" aria-label="Mostra Datacenter e cloud"><span class="track"><span class="fill"></span></span><span class="tab-t"><span class="tnum">05</span> <span class="tab-l">Datacenter e cloud</span></span></button>
       </div>
       <div class="ctl">
         <button type="button" class="round" id="scena-prec" aria-label="Slide precedente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
