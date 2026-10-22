@@ -2,8 +2,9 @@
 """Prepara i file da caricare via FTP nella cartella `pacchetto/` e nel file `pacchetto.zip`.
 
 Uso, dalla cartella del sito:
-  python3 strumenti/prepara-ftp.py --prova   cartella di prova: i motori di ricerca non la indicizzano
+  python3 strumenti/prepara-ftp.py --prova   cartella di prova /nuovo/: i motori di ricerca non la indicizzano
   python3 strumenti/prepara-ftp.py           sito vero, nella cartella principale
+  --cartella=nome                            cartella diversa (es. --prova --cartella=test per /test/)
 
 Copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi
 superflui da HTML e CSS, aggiunge ai link di sito.css e sito.js un numero di versione
@@ -20,9 +21,14 @@ import zipfile
 RADICE = pathlib.Path(__file__).resolve().parent.parent
 USCITA = RADICE / 'pacchetto'
 PROVA = '--prova' in sys.argv
+# Cartella sul server: serve alla pagina «non trovata», che si apre da qualsiasi indirizzo
+CARTELLA = next((a.split('=', 1)[1].strip('/') for a in sys.argv if a.startswith('--cartella=')), 'nuovo' if PROVA else '')
+BASE = '/' + CARTELLA + '/' if CARTELLA else '/'
 
 HTACCESS = """# Impostazioni del server (Apache). Ogni blocco si attiva solo se il modulo c'è.
 DirectoryIndex index.html
+# Indirizzi inesistenti: la pagina «non trovata» del sito
+ErrorDocument 404 __BASE__404.html
 
 # I file nascosti (es. .git) non si possono scaricare
 <IfModule mod_rewrite.c>
@@ -129,9 +135,20 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html_leggero(html), encoding='utf-8')
 
+    # Pagina «non trovata»: 404.html nella cartella del sito, con i link che partono da BASE
+    nt = USCITA / 'non-trovata' / 'index.html'
+    html = nt.read_text(encoding='utf-8')
+    for attr in ('href', 'src', 'action'):
+        html = html.replace(f'{attr}="../', f'{attr}="')
+    html = html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{BASE}">', 1)
+    # con <base> i link solo-ancora porterebbero alla home: «Salta al contenuto» punta alla pagina stessa
+    html = html.replace('href="#contenuto"', 'href="404.html#contenuto"')
+    (USCITA / '404.html').write_text(html, encoding='utf-8')
+    shutil.rmtree(USCITA / 'non-trovata')
+
     # Nella cartella principale c'è già il .htaccess del sito attuale: non va sovrascritto, ma unito a mano
     nome_ht = '.htaccess' if PROVA else 'htaccess-da-unire.txt'
-    (USCITA / nome_ht).write_text(HTACCESS.replace('__NOINDEX__', NOINDEX if PROVA else ''), encoding='utf-8')
+    (USCITA / nome_ht).write_text(HTACCESS.replace('__NOINDEX__', NOINDEX if PROVA else '').replace('__BASE__', BASE), encoding='utf-8')
 
     zip_path = RADICE / 'pacchetto.zip'
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
@@ -139,8 +156,8 @@ def main():
             if f.is_file():
                 z.write(f, f.relative_to(USCITA))
     prima = sum(f.stat().st_size for f in [RADICE / 'assets' / 'sito.css'] + pagine)
-    dopo = sum(f.stat().st_size for f in [USCITA / 'assets' / 'sito.css'] + [USCITA / p.relative_to(RADICE) for p in pagine])
-    print(f"{'Cartella di prova' if PROVA else 'Sito vero'}: {sum(1 for f in USCITA.rglob('*') if f.is_file())} file in pacchetto/ e pacchetto.zip")
+    dopo = sum(f.stat().st_size for f in [USCITA / 'assets' / 'sito.css', USCITA / '404.html'] + [USCITA / p.relative_to(RADICE) for p in pagine if p.parent.name != 'non-trovata'])
+    print(f"{'Cartella di prova' if PROVA else 'Sito vero'} ({BASE}): {sum(1 for f in USCITA.rglob('*') if f.is_file())} file in pacchetto/ e pacchetto.zip")
     print(f'HTML e CSS: {prima // 1024} KB → {dopo // 1024} KB')
 
 

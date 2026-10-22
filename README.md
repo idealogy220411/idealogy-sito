@@ -16,6 +16,7 @@ Sito pubblico di Idealogy (idealogy.it).
 | `telefonia-voip/index.html` | Servizio Telefonia VoIP: servizi, flat o a consumo, come si passa a Idealogy, centralino, domande frequenti |
 | `aziende/`, `studi-professionali/`, `negozi-retail/`, `privati-condomini/` | Pagine «Soluzioni» (per chi lavoriamo): esigenze, soluzioni con link ai servizi, come si parte. Si generano tutte e quattro con `strumenti/genera-soluzioni.py` (testi e illustrazioni sono lì dentro), poi si lancia `aggiorna-menu.py` |
 | `diventa-partner/index.html` | Diventa partner: per chi è, cosa offriamo, come funziona, modulo di candidatura (link nel piede) |
+| `non-trovata/index.html` | Pagina «non trovata» (404): `prepara-ftp.py` la trasforma in `404.html` e il `.htaccess` la mostra per ogni indirizzo inesistente |
 | `privacy/index.html`, `cookie/index.html` | Informativa privacy e cookie policy (link nel piede e nei moduli) |
 | `verifica-copertura/index.html` | Pagina Verifica copertura: richiesta con indirizzo e recapiti, come funziona, tecnologie in breve, domande frequenti |
 | `assistenza/index.html` | Pagina Assistenza: controlli veloci, download e guide, domande frequenti, richiesta di assistenza |
@@ -41,7 +42,7 @@ Nella cartella del sito: `php -S localhost:8000`, poi apri http://localhost:8000
 2. Carica **tutto il contenuto** di `pacchetto/` (o del file `pacchetto.zip` scompattato) nella cartella scelta, per esempio `/nuovo/`, compreso il file nascosto `.htaccess`: in FileZilla attiva «Server → Forza la visualizzazione dei file nascosti».
 3. Apri la cartella dal browser e prova pagine, menù e invio dei moduli.
 
-Cosa fa lo strumento: copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi superflui da HTML e CSS, aggiunge a `sito.css` e `sito.js` un numero di versione (il browser scarica subito i file nuovi) e scrive il `.htaccess` (Apache) con compressione, cache e intestazioni di sicurezza (tra cui Content-Security-Policy: script, stili, font e immagini solo dal sito; HSTS solo in HTTPS). Con `--prova` le pagine hanno anche «noindex»: Google non mette la cartella di prova nei risultati.
+Cosa fa lo strumento: copia solo i file del sito (non README, CLAUDE.md, strumenti), toglie commenti e spazi superflui da HTML e CSS, aggiunge a `sito.css` e `sito.js` un numero di versione (il browser scarica subito i file nuovi) e scrive il `.htaccess` (Apache) con compressione, cache e intestazioni di sicurezza (tra cui Content-Security-Policy: script, stili, font e immagini solo dal sito; HSTS solo in HTTPS). Con `--prova` le pagine hanno anche «noindex»: Google non mette la cartella di prova nei risultati. La cartella di prova è `/nuovo/`; se ne usi un'altra aggiungi `--cartella=nome` (serve alla pagina «non trovata»).
 
 Senza `--prova` il file si chiama `htaccess-da-unire.txt`: la cartella principale di idealogy.it ha già un `.htaccess` del sito attuale, che non va sovrascritto; le righe vanno aggiunte a mano.
 
