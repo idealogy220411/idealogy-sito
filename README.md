@@ -1,4 +1,4 @@
-# sito_idealogy
+# idealogy-sito
 
 Sito pubblico di Idealogy (idealogy.it).
 

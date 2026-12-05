@@ -2,8 +2,9 @@
 
 ## Repository
 
-- Il sito pubblico Idealogy (idealogy.it) sta **sempre e solo** in questo repository, `idealogy220411/sito_idealogy`.
+- Il sito pubblico Idealogy (idealogy.it) sta **sempre e solo** in questo repository, `idealogy220411/idealogy-sito`.
 - Pagine, file e modifiche del sito non vanno mai in altri repository (per esempio `kalliope-pannello` o `gestionale-idealogy`).
+- Il vecchio repository `idealogy220411/sito_idealogy` non si usa più: tutta la sua storia è stata spostata qui il 5 dicembre 2026.
 
 ## Menù
 
