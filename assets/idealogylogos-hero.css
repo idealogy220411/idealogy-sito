@@ -1,0 +1,9 @@
+/* Testata: risultati che si accendono e posizione delle schede */
+@keyframes lit{0%,20%{fill:#F2C94C}25%,100%{fill:#1A2350}}
+@keyframes litt{0%,20%{fill:#0B1130}25%,100%{fill:#C9D6FF}}
+.chip rect{animation:lit 6s steps(1) infinite}.chip text{animation:litt 6s steps(1) infinite}
+.chip.c2 *{animation-delay:1.5s}.chip.c3 *{animation-delay:3s}.chip.c4 *{animation-delay:4.5s}
+.i-ora{left:30%;top:-2%}.i-rias{left:28%;bottom:0;width:236px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11px;font-weight:600}
+.tags span{background:var(--chip);border-radius:var(--pill);padding:3px 8px}
+.tags .tag-ok{background:var(--ok-soft);color:var(--ok-ink)}

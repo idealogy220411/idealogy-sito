@@ -1,7 +1,7 @@
 <?php
 /*
  * Invio dei moduli del sito («Scrivi» della home, pagine Contatti, Assistenza, Verifica copertura e Diventa partner).
- * Riceve il modulo in POST e manda un'e-mail con mail() del server.
+ * Riceve il modulo in POST e invia una notifica interna e, se presente un indirizzo email, una conferma al cliente.
  * Risponde in JSON alla pagina (fetch); senza JavaScript mostra una pagina semplice con l'esito.
  * Funziona con PHP 7.4 e 8.x. Non salva niente: i dati vanno solo nell'e-mail.
  */
@@ -77,11 +77,6 @@ function riga(string $chiave, int $max): string
     $v = trim(campo($chiave));
     $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? '';
     return mb_substr($v, 0, $max);
-}
-
-function intestazione(string $testo): string
-{
-    return '=?UTF-8?B?' . base64_encode($testo) . '?=';
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -195,21 +190,29 @@ $corpo = "Nuovo messaggio dal sito idealogy.it\n\n"
     . ($verifica ? 'Note:' : ($partner ? 'Attività:' : 'Messaggio:')) . "\n" . ($messaggio !== '' ? $messaggio : '-') . "\n\n"
     . "Consenso all'informativa privacy: sì\n";
 
-$intestazioni = implode("\r\n", array_merge(
-    ['From: ' . intestazione('Sito Idealogy') . ' <' . MITTENTE . '>'],
-    // Rispondi: va a chi ha scritto, se ha lasciato l'email
-    $email !== '' ? ['Reply-To: ' . intestazione($nome) . ' <' . $email . '>'] : [],
-    ['MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit']
-));
+require_once __DIR__ . '/lib/email-moduli.php';
 
+$destinatario = $assistenza ? DESTINATARIO_ASSISTENZA : DESTINATARIO;
 $oggetto = $verifica
-    ? intestazione("Verifica copertura: $comune – $nome")
+    ? "Verifica copertura: $comune – $nome"
     : ($partner
-    ? intestazione("Partner: $azienda – $nome")
+    ? "Partner: $azienda – $nome"
     : ($assistenza
-    ? intestazione('Assistenza: ' . ($urgenza !== '' ? "$urgenza – " : '') . ($servizio !== '' ? "$servizio – " : '') . $nome)
-    : intestazione("Sito: $argomento – $nome")));
-if (!mail($assistenza ? DESTINATARIO_ASSISTENZA : DESTINATARIO, $oggetto, $corpo, $intestazioni, PARAMETRI_MAIL)) {
+    ? 'Assistenza: ' . ($urgenza !== '' ? "$urgenza – " : '') . ($servizio !== '' ? "$servizio – " : '') . $nome
+    : "Sito: $argomento – $nome"));
+$titolo = $verifica ? 'Nuova richiesta di copertura' : 'Nuova richiesta dal sito';
+$interno = modello_email($titolo, $oggetto, $corpo, $email !== '' ? 'Rispondi al cliente' : '', $email);
+if (!invia_email_modulo($destinatario, $oggetto, $interno, $corpo, $email, $nome)) {
     rispondi(500, 'Il messaggio non è partito per un problema del server.');
+}
+
+if ($email !== '') {
+    $risposta = $verifica
+        ? 'Abbiamo ricevuto la tua richiesta. Verificheremo la copertura e ti contatteremo con le opzioni disponibili.'
+        : 'Abbiamo ricevuto la tua richiesta. Il team Idealogy ti ricontatterà appena possibile.';
+    $riepilogo = $verifica ? 'Richiesta: verifica di copertura' : 'Richiesta: ' . $argomento;
+    $conferma = modello_email('Richiesta ricevuta', $risposta, $riepilogo, 'Contatta Idealogy', $destinatario);
+    // An undelivered receipt does not invalidate a request already sent to Idealogy.
+    invia_email_modulo($email, 'Idealogy – richiesta ricevuta', $conferma, "$risposta\n\n$riepilogo\n\n$destinatario", $destinatario, 'Idealogy');
 }
 rispondi(200);

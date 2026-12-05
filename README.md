@@ -53,8 +53,10 @@ Tutti i file funzionano in qualunque cartella (i percorsi sono relativi). Il sit
 
 ## Invio dei moduli (`invia.php`)
 
-- I moduli («Scrivi» della home, Contatti, Assistenza) mandano un'e-mail con `mail()` di PHP (PHP 7.4 o 8.x): le richieste con argomento «Assistenza tecnica» vanno ad **assistenza@idealogy.it** (con servizio e gravità nell'oggetto), tutte le altre a **info@idealogy.it**.
-- In cima al file: `DESTINATARIO`, `DESTINATARIO_ASSISTENZA`, `MITTENTE` (deve essere un indirizzo del dominio, oggi `sito@idealogy.it`: **da creare o cambiare**) e `PARAMETRI_MAIL` (se l'hosting dà errore con `-f`, metti `''`).
+- I moduli inviano una notifica interna e, se è presente un indirizzo email valido, una conferma al cliente. I modelli Idealogy contengono una versione HTML e una versione testuale. L’invio interno precede la conferma al cliente.
+- Le richieste di assistenza vanno ad **assistenza@idealogy.it**, le altre a **info@idealogy.it**.
+- Con `SMTP_PASSWORD` configurata in modo riservato sul server, PHPMailer usa SMTP con TLS. I valori predefiniti sono `mail.idealogy.it`, porta `465` e utente `info@idealogy.it`. Sono personalizzabili con `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME` e `SMTP_FROM`. Senza password, il sito usa il trasporto `mail()` dell’hosting e il mittente `MITTENTE` di `invia.php`.
+- PHPMailer 6.12.0 è incluso in `lib/PHPMailer/` con licenza LGPL.
 - Controlli: nome, e-mail valida, messaggio e consenso privacy obbligatori; lunghezze massime; niente a capo nei campi su una riga; un campo nascosto ferma i programmi di spam.
 - Verifica copertura (`pagina=verifica`): obbligatori nome, indirizzo, comune e almeno uno tra email e telefono; il messaggio è facoltativo. L'e-mail a info@ contiene anche CAP, provincia, persone che usano la rete, linea e operatore attuali e servizi di interesse.
 - Diventa partner (`pagina=partner`): obbligatori nome, azienda, email e consenso; partita IVA, zona, tipo di partner e attività facoltativi. L'e-mail va a info@ con oggetto «Partner: azienda – nome».

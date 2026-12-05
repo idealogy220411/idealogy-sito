@@ -120,14 +120,23 @@ def main():
         shutil.rmtree(USCITA)
     (USCITA / 'assets').mkdir(parents=True)
     shutil.copytree(RADICE / 'assets' / 'fonts', USCITA / 'assets' / 'fonts')
-    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg'):
+    for nome in ('sito.js', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'logo-idealogy.svg', 'logo-idealogy-breve.svg', 'condivisione.jpg', 'logo-email.png', 'idealogylogos-hero.css'):
         shutil.copy(RADICE / 'assets' / nome, USCITA / 'assets' / nome)
     (USCITA / 'assets' / 'sito.css').write_text(
         css_leggero((RADICE / 'assets' / 'sito.css').read_text(encoding='utf-8')), encoding='utf-8')
     shutil.copy(RADICE / 'invia.php', USCITA / 'invia.php')
+    shutil.copytree(RADICE / 'lib', USCITA / 'lib')
+    sezioni = ('suite-voce', 'suite-ai', 'wiki', 'soluzioni-su-progetto')
+    for sezione in sezioni:
+        for stile in sorted((RADICE / sezione).rglob('*.css')):
+            dest = USCITA / stile.relative_to(RADICE)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(stile, dest)
 
     v_css, v_js = versione(USCITA / 'assets' / 'sito.css'), versione(USCITA / 'assets' / 'sito.js')
-    pagine = [RADICE / 'index.html'] + sorted(RADICE.glob('*/index.html'))
+    pagine = [RADICE / 'index.html'] + sorted(p for p in RADICE.glob('*/index.html') if USCITA not in p.parents)
+    for sezione in sezioni:
+        pagine.extend(sorted((RADICE / sezione).glob('*/index.html')))
     for pagina in pagine:
         html = pagina.read_text(encoding='utf-8')
         html = re.sub(r'(assets/sito\.css)"', r'\1?v=' + v_css + '"', html)
