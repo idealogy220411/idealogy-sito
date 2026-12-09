@@ -30,6 +30,8 @@ Sito pubblico di Idealogy (idealogy.it).
 | `invia.php` | Invio dei moduli per e-mail |
 | `strumenti/aggiorna-menu.py` | Copia menù e piede della home in tutte le altre pagine |
 | `strumenti/prepara-ftp.py` | Prepara i file da caricare via FTP (`pacchetto/` e `pacchetto.zip`, esclusi da git) |
+| `DESIGN.md` | Stile del sito: colori, caratteri, forme, ombre, movimento, componenti e differenze note (non va online) |
+| `design/tavola-grafica.html`, `.png` | Tavola grafica: tutto lo stile a colpo d'occhio, con il CSS vero del sito (non va online) |
 
 Ogni pagina ha nel proprio `<style>` solo le sue parti. Il menù è scritto in ogni pagina e va tenuto **uguale ovunque**: si modifica solo nella home (`index.html`) e poi si lancia `python3 strumenti/aggiorna-menu.py`, che lo copia in tutte le pagine con i percorsi giusti e la voce attiva evidenziata (per le pagine dei servizi: «Servizi» e la voce nella tendina). Le voci senza una pagina nel sito (gli altri Servizi, Chi siamo, Privacy, Cookie) portano ancora alle pagine di www.idealogy.it.
 

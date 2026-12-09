@@ -17,6 +17,11 @@
 - **Ogni pagina** ha una testata animata come la home: testo a sinistra (etichetta, titolo, frase, pulsanti) e a destra un'illustrazione animata **sul tema della pagina**, con schede che galleggiano. Classi comuni in `assets/sito.css` (`pg-hero`, `pg-split`, `pg-art`, `float`, `pg-card` e le animazioni); posizione delle schede nel `<style>` della pagina.
 - Le schede non coprono le parti importanti del disegno; sotto i 640 px restano nascoste. Con «Riduci movimento» le animazioni si fermano e il testo resta visibile.
 
+## Stile
+
+- Colori, caratteri, forme e componenti sono descritti in `DESIGN.md`; la tavola grafica è in `design/tavola-grafica.html` (con lo screenshot `design/tavola-grafica.png`). Leggili prima di toccare l'aspetto del sito.
+- Colori sempre con le variabili di `assets/sito.css` (`var(--sun)`), mai con il codice. Se cambi un colore, un raggio o un componente, aggiorna anche `DESIGN.md` e rigenera lo screenshot della tavola.
+
 ## Come comunicare con l'utente
 
 - Scrivi sempre in italiano, in modo semplice.
